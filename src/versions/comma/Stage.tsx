@@ -23,7 +23,9 @@ export const SCENE = {
   tracking: -0.025,
   fit: 0.9, // share of the stage width the word may take
   fitMark: 1.2, // stage aspect at which a single mark is full size
-  fitPair: 1.9, // the same for a pair, which opens sideways
+  fitPair: 1.5, // the same for a pair, which opens sideways
+  minMark: 0.66, // on a narrow stage the glass stays large against the word: it is the picture
+  minPair: 0.6,
   floor: -7.5, // the base's ContactShadows height
   glass: { depth: 0.26, minDepth: 1.3, maxDepth: 2.4, bevelZ: 0.7, bevel: 0.3 },
   drag: { reach: 3.2, stiffness: 90, damping: 8.5 },
@@ -83,6 +85,23 @@ function build(c: Chapter) {
   return geo;
 }
 
+const TAN = Math.tan(THREE.MathUtils.degToRad(25)); // half the base camera's field of view; 25 is the rig's distance
+/** How large the mark is on this stage, the word's size, and where both sit. The full stop is set after its word, as in a sentence. */
+function layout(c: Chapter, aspect: number) {
+  const pair = c.marks.length > 1;
+  const k = clamp(aspect / (pair ? SCENE.fitPair : SCENE.fitMark), pair ? SCENE.minPair : SCENE.minMark, 1);
+  const em = c.em + SCENE.tracking * (c.word.length - 1);
+  let fontSize = Math.min(SCENE.wordSize, (2 * (25 - SCENE.wordZ) * TAN * aspect * SCENE.fit) / em);
+  if (!c.rests) return { k, fontSize, wordX: 0, markX: c.at[0] * k };
+  const near = 25 / (25 - SCENE.wordZ); // the word is further away, so it reads smaller than its size
+  const half = 25 * TAN * aspect * SCENE.fit, r = (c.h / 2 + SCENE.glass.bevel) * k, gap = 0.7 * k;
+  const room = 2 * half - gap - 2 * r;
+  if (fontSize * em * near > room) fontSize = room / (em * near);
+  const w = fontSize * em * near;
+  const shift = Math.max(0, w / 2 + gap + 2 * r - half);
+  return { k, fontSize, wordX: -shift / near, markX: w / 2 + gap + r - shift };
+}
+
 function Glass({ c, live, phone }: { c: Chapter; live: Live; phone: boolean }) {
   const mesh = useRef<THREE.Mesh>(null!);
   const hold = useRef<THREE.Group>(null!);
@@ -90,7 +109,7 @@ function Glass({ c, live, phone }: { c: Chapter; live: Live; phone: boolean }) {
   const { size, viewport, gl } = useThree();
   // A narrow stage gets a smaller mark, though still larger against the word than on a wide one. Pairs need more room.
   // The base's two thickness values shrink with it, so the glass bends the word as much as it does at full size.
-  const k = clamp(size.width / size.height / (c.marks.length > 1 ? SCENE.fitPair : SCENE.fitMark), 0.5, 1);
+  const { k, markX: atX } = layout(c, size.width / size.height);
   const s = useRef({ down: false, sx: 0, sy: 0, tx: 0, ty: 0, x: 0, y: 0, vx: 0, vy: 0, open: 0, sink: 0, sunk: false }).current;
   const px = viewport.height / size.height;
 
@@ -112,9 +131,6 @@ function Glass({ c, live, phone }: { c: Chapter; live: Live; phone: boolean }) {
   }, [s, px, gl]);
 
   const restY = SCENE.floor + (c.h / 2 + SCENE.glass.bevel) * k + 0.03;
-  // The resting mark stays clear of the stage edge on a narrow screen (25 is the rig's camera distance, 25 degrees half its field of view).
-  const halfW = 25 * Math.tan(THREE.MathUtils.degToRad(25)) * (size.width / size.height);
-  const atX = c.rests ? Math.min(c.at[0] * k, halfW - (c.h / 2 + SCENE.glass.bevel) * k - 1.4) : c.at[0] * k;
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05), D = SCENE.drag;
     s.vx += (-D.stiffness * (s.x - s.tx) - D.damping * s.vx) * dt;
@@ -147,7 +163,7 @@ function Glass({ c, live, phone }: { c: Chapter; live: Live; phone: boolean }) {
       onPointerOver={() => { if (!s.down) gl.domElement.style.cursor = 'grab'; }}
       onPointerOut={() => { if (!s.down) gl.domElement.style.cursor = ''; }}
     >
-      <MeshTransmissionMaterial backside backsideThickness={5 * k} thickness={2 * k} samples={phone ? 4 : 6} resolution={phone ? 256 : undefined} />
+      <MeshTransmissionMaterial backside backsideThickness={5 * k} thickness={2 * k} samples={phone ? 4 : 6} resolution={phone ? 512 : undefined} />
     </mesh>
   );
   return <group ref={hold}>{c.rests ? body : <Float floatIntensity={2}>{body}</Float>}</group>;
@@ -156,10 +172,9 @@ function Glass({ c, live, phone }: { c: Chapter; live: Live; phone: boolean }) {
 /** The base's Status: one huge flat word behind the glass, cut hard from one chapter's word to the next. */
 function Word({ c }: { c: Chapter }) {
   const { size } = useThree();
-  const wide = 2 * (25 - SCENE.wordZ) * Math.tan(THREE.MathUtils.degToRad(25)) * (size.width / size.height);
-  const fontSize = Math.min(SCENE.wordSize, (wide * SCENE.fit) / (c.em + SCENE.tracking * (c.word.length - 1)));
+  const { fontSize, wordX } = layout(c, size.width / size.height);
   return (
-    <Text fontSize={fontSize} letterSpacing={SCENE.tracking} font={SCENE.font} color={SCENE.wordColor} position={[0, 0, SCENE.wordZ]}>
+    <Text fontSize={fontSize} letterSpacing={SCENE.tracking} font={SCENE.font} color={SCENE.wordColor} position={[wordX, 0, SCENE.wordZ]}>
       {c.word}
     </Text>
   );

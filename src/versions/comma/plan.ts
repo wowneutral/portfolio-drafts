@@ -19,7 +19,7 @@ export type Chapter = {
 };
 
 export const CHAPTERS: Chapter[] = [
-  { id: 'armaan', word: 'Armaan', em: 3.766, flat: ',', marks: [','], h: 8.4, at: [4.4, -1.5] },
+  { id: 'armaan', word: 'Armaan', em: 3.766, flat: ',', marks: [','], h: 10, at: [4.6, -0.9] },
   { id: 'debater', word: 'Debater', em: 3.824, flat: '?', marks: ['?'], h: 10.5, at: [0, 0] },
   { id: 'researcher', word: 'Researcher', em: 5.345, flat: '“”', marks: ['“', '”'], h: 6.4, at: [0, 1.2], gap: 4.3, open: 3.4 },
   { id: 'builder', word: 'Builder', em: 3.332, flat: '{}', marks: ['{', '}'], h: 11, at: [0, 0], gap: 2.6, open: 6.2 },

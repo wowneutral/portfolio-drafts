@@ -65,7 +65,7 @@ html[data-v="comma"] { background: #e0e0e0; }
 .v-comma .chapters a[aria-current] { font-weight: 700; }
 
 .v-comma .sig { position: relative; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
-.v-comma .hero .sur { display: block; font: 600 clamp(2.1rem, 3.6vw, 3.25rem)/1 var(--sans); letter-spacing: -0.035em; }
+.v-comma .hero .sur { display: block; font: 600 clamp(2.6rem, 4.6vw, 4.25rem)/0.95 var(--sans); letter-spacing: -0.04em; }
 .v-comma .hero .line { max-width: 23rem; margin-top: 0.7rem; line-height: 1.35; }
 .v-comma .hero .hint { font: 500 1rem/1.35 var(--sans); }
 
@@ -170,16 +170,17 @@ html[data-v="comma"] { background: #e0e0e0; }
 /* The record; (off the record) */
 .v-comma .record { min-height: 0; }
 .v-comma .record > h2, .v-comma .groups > h2 { grid-column: 1 / -1; font: 600 1.5rem/1.15 var(--sans); letter-spacing: -0.022em; margin-bottom: 1.75rem; }
-.v-comma .honors { grid-column: 1 / 8; font-size: clamp(1.45rem, 2.45vw, 2.35rem); line-height: 1.27; letter-spacing: -0.01em; }
+.v-comma .honors { grid-column: 1 / 7; font-size: clamp(1.45rem, 2.45vw, 2.35rem); line-height: 1.27; letter-spacing: -0.01em; }
 .v-comma .honors strong { letter-spacing: -0.03em; }
 .v-comma .honors em { color: var(--mute); }
-.v-comma .certs { grid-column: 9 / 13; grid-row: 2 / span 2; align-self: start; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.v-comma .certs { grid-column: 8 / 13; grid-row: 2 / span 2; align-self: start; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.v-comma .certs a:nth-child(2) { margin-top: clamp(2.5rem, 6vw, 6rem); }
 .v-comma .certs a { display: grid; align-content: start; color: var(--ink); text-decoration: none; }
 .v-comma .certs img { width: 100%; height: auto; background: #f4f4f4; transition: transform 0.6s var(--ease); }
 .v-comma .certs a:hover img { transform: translateY(-6px); }
 .v-comma .certs strong { margin-top: 0.8rem; font-size: 1.0625rem; line-height: 1.25; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
 .v-comma .certs span { font-size: 1.0625rem; line-height: 1.3; color: var(--mute); }
-.v-comma .stats { grid-column: 1 / 8; margin-top: 2.5rem; font: 500 1.125rem/1.5 var(--sans); }
+.v-comma .stats { grid-column: 1 / 7; margin-top: 2.5rem; font: 500 1.125rem/1.5 var(--sans); }
 .v-comma .off { grid-column: 1 / -1; margin-top: var(--air); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(1.5rem, 4vw, 4.5rem); align-items: center; }
 .v-comma .paren { font: 300 clamp(11rem, 25vw, 25rem)/0.8 var(--serif); user-select: none; }
 .v-comma .groups { display: grid; grid-template-columns: 1fr 1fr; gap: 2.25rem clamp(2rem, 4vw, 4.5rem); }
