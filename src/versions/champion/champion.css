@@ -1,0 +1,316 @@
+/* Draft 141, The champion. Copied from draft 50 (The poster; proximity type after fancy by Daniel Petho, MIT). One face, Archivo, on flat fields of blue, white and yellow. */
+html[data-v='champion'] { background: #1d3bd1; }
+
+/* ---------- What a variation changes: palette, type, gutters ---------- */
+.v-champion {
+  --ground: #1d3bd1;        /* the poster colour */
+  --on-ground: #ffffff;
+  --on-ground-2: #dfe5ff;   /* quieter type on the ground */
+  --sheet: #ffffff;         /* the white posters; their type is the ground colour */
+  --accent: #ffd23a;        /* the word Champion, focus, and the ground of Today */
+  --ink: #0a0a0c;           /* type on the accent only */
+  --face: 'Archivo Variable', 'Archivo', sans-serif;
+  --gut: clamp(16px, 2.9vw, 46px);
+  --hair: 2px;
+  --display: 'wght' 880, 'wdth' 66;   /* static display lines */
+  --strong: 'wght' 720, 'wdth' 96;
+  font-family: var(--face);
+  font-variation-settings: 'wght' 480, 'wdth' 100;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--on-ground);
+  background: var(--ground);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.v-champion ::selection { background: var(--accent); color: var(--ink); }
+.v-champion a { color: inherit; text-decoration: none; }
+.v-champion :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.v-champion .po-white :focus-visible, .v-champion .po-strip :focus-visible, .v-champion .po-earlier :focus-visible, .v-champion .po-s0 :focus-visible { outline-color: var(--ground); }
+.v-champion .po-yel :focus-visible, .v-champion .po-s1 :focus-visible, .v-champion .po-earlier button:focus-visible { outline-color: var(--ink); }
+.v-champion ul, .v-champion ol { list-style: none; margin: 0; padding: 0; }
+.v-champion h1, .v-champion h2, .v-champion h3, .v-champion p { margin: 0; font-weight: inherit; }
+.v-champion img { display: block; max-width: 100%; height: auto; }
+.v-champion button { font: inherit; font-variation-settings: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.v-champion .sr-only-x { font-size: 1px; line-height: 1px; }
+
+/* ---------- Fitted type (the base's engine classes, kept) ---------- */
+.v-champion .po-fit, .v-champion .po-row { display: block; white-space: nowrap; width: 100%; }
+.v-champion .po-in { display: inline-block; transform-origin: 0 60%; }
+.v-champion .po-word { display: inline-block; white-space: nowrap; }
+.v-champion .po-l { display: inline-block; font-variation-settings: 'wght' var(--w0, 560), 'wdth' var(--d0, 90); }
+.v-champion .po-measure-rest .po-l { font-variation-settings: 'wght' var(--w0, 560), 'wdth' var(--d0, 90) !important; }
+.v-champion .po-measure-peak .po-l { font-variation-settings: 'wght' var(--w1, 560), 'wdth' var(--d1, 90) !important; }
+.v-champion .po-row { line-height: 0.9; padding-bottom: 0.04em; }
+.v-champion .po-fit { font-variation-settings: var(--display); line-height: 0.88; }
+
+/* ---------- 1. The first screen ---------- */
+.v-champion .po-hero { min-height: 100svh; display: flex; flex-direction: column; background: var(--ground); touch-action: pan-y; }
+.v-champion .po-strip {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 32px;
+  padding: 8px var(--gut); background: var(--sheet); color: var(--ground);
+}
+.v-champion .po-name { font-size: 18px; font-variation-settings: 'wght' 850, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; }
+.v-champion .po-line { font-size: 17px; line-height: 1.3; }
+.v-champion .po-nav { display: flex; gap: 0 22px; flex-wrap: wrap; justify-content: flex-end; }
+.v-champion .po-nav a {
+  font-size: 16px; font-variation-settings: 'wght' 680, 'wdth' 100; min-height: 44px; display: inline-flex; align-items: center;
+  box-shadow: inset 0 0 0 var(--ground); transition: box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v-champion .po-nav a:hover, .v-champion .po-nav a:focus-visible { box-shadow: inset 0 -3px 0 var(--ground); }
+
+.v-champion .po-wins { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: clamp(18px, 3.2vh, 40px) var(--gut) clamp(14px, 2.4vh, 26px); }
+.v-champion .po-win { display: flex; flex-direction: column; min-width: 0; padding-right: clamp(18px, 2vw, 32px); }
+.v-champion .po-win + .po-win { border-left: var(--hair) solid var(--on-ground); padding-left: clamp(18px, 2vw, 32px); padding-right: 0; }
+.v-champion .po-champ { color: var(--accent); line-height: 0.86; }
+.v-champion .po-year {
+  margin-top: auto; padding-top: clamp(12px, 2vh, 24px); display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  font-size: clamp(18px, 1.5vw, 23px); line-height: 1.2; font-variation-settings: 'wght' 800, 'wdth' 100;
+}
+.v-champion .po-when { margin-left: auto; }
+.v-champion .po-hint { font-size: 16px; font-variation-settings: 'wght' 560, 'wdth' 100; color: var(--on-ground-2); }
+
+/* ---------- Every poster below ---------- */
+.v-champion .po-sec { padding: clamp(18px, 2vw, 28px) var(--gut) clamp(76px, 9.5vw, 150px); position: relative; }
+.v-champion .po-sec > *, .v-champion .po-sec > * > * { min-width: 0; }
+.v-champion .po-blue { background: var(--ground); color: var(--on-ground); }
+.v-champion .po-white { background: var(--sheet); color: var(--ground); }
+.v-champion .po-yel { background: var(--accent); color: var(--ink); }
+.v-champion .po-top {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 32px;
+  padding-bottom: 12px; border-bottom: var(--hair) solid currentColor; margin-bottom: clamp(36px, 5vw, 76px);
+  font-size: 17px; line-height: 1.3; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.v-champion .po-top h2 { font: inherit; font-variation-settings: inherit; letter-spacing: inherit; }
+.v-champion .po-h3 { font-size: 17px; line-height: 1.3; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+.v-champion .po-body { font-size: 18px; max-width: 58ch; }
+.v-champion .po-go {
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px;
+  font-size: 19px; font-variation-settings: var(--strong); box-shadow: inset 0 -3px 0 currentColor;
+  transition: box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+}
+.v-champion .po-white .po-go:hover, .v-champion .po-s0 .po-go:hover { box-shadow: inset 0 -2.6em 0 var(--ground); color: var(--sheet); }
+.v-champion .po-s1 .po-go:hover { box-shadow: inset 0 -2.6em 0 var(--ink); color: var(--accent); }
+.v-champion .po-s2 .po-go:hover { box-shadow: inset 0 -2.6em 0 var(--sheet); color: var(--ground); }
+
+/* ---------- 2. About: one justified block ---------- */
+.v-champion .po-about { border-top: var(--hair) solid var(--on-ground); }
+.v-champion .po-just p { font-size: clamp(22px, 3.02vw, 47px); line-height: 1.17; font-variation-settings: 'wght' 610, 'wdth' 84; text-align: justify; hyphens: auto; }
+.v-champion .po-just p + p { text-indent: 2.4em; }
+.v-champion .po-aside { margin: clamp(32px, 4.4vw, 64px) 0 0 auto; width: min(100%, 31em); padding-top: 14px; border-top: var(--hair) solid var(--on-ground); font-size: 19px; color: var(--on-ground-2); }
+
+/* ---------- 3. Skeptical ---------- */
+.v-champion .po-team .po-top { margin-bottom: clamp(20px, 2.4vw, 36px); }
+.v-champion .po-teamname a { display: block; transition: color 0.2s; }
+.v-champion .po-teamname .po-fit { font-variation-settings: 'wght' 900, 'wdth' 62; line-height: 0.92; letter-spacing: -0.01em; }
+.v-champion .po-teamname a:hover, .v-champion .po-teamname a:focus-visible { color: var(--ink); }
+.v-champion .po-teamfoot { margin-top: clamp(24px, 3.4vw, 52px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px clamp(40px, 6vw, 110px); align-items: start; padding-top: 18px; border-top: var(--hair) solid currentColor; }
+.v-champion .po-teamrec { font-size: clamp(24px, 2.9vw, 45px); line-height: 1.12; font-variation-settings: 'wght' 740, 'wdth' 82; text-wrap: balance; }
+
+/* ---------- 4. Record: the bill ---------- */
+.v-champion .po-record { touch-action: pan-y; }
+.v-champion .po-stats { display: flex; flex-wrap: wrap; gap: 2px 28px; }
+.v-champion .po-bill li { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; column-gap: clamp(16px, 2vw, 32px); align-items: end; }
+.v-champion .po-billrows { display: block; min-width: 0; }
+.v-champion .po-bill .po-row { line-height: 0.94; }
+.v-champion .po-gold { color: var(--accent); }
+.v-champion .po-detail { font-size: 17px; line-height: 1.2; font-variation-settings: 'wght' 680, 'wdth' 100; text-align: right; padding-bottom: 0.55em; }
+.v-champion .po-certs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(28px, 5vw, 90px); margin-top: clamp(56px, 7vw, 110px); padding-top: 22px; border-top: var(--hair) solid var(--on-ground); scroll-margin-top: 24px; }
+.v-champion .po-certs a { display: grid; grid-template-columns: minmax(110px, 5fr) minmax(0, 7fr); gap: clamp(16px, 2.2vw, 32px); align-items: end; }
+.v-champion .po-certs img { width: 100%; aspect-ratio: 720 / 1018; object-fit: cover; border: var(--hair) solid var(--on-ground); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.v-champion .po-certs a:hover img, .v-champion .po-certs a:focus-visible img { transform: translateY(-8px); }
+.v-champion .po-certname { display: block; font-size: clamp(34px, 4.6vw, 72px); line-height: 0.92; font-variation-settings: var(--display); transition: color 0.2s; }
+.v-champion .po-certs a:hover .po-certname { color: var(--accent); }
+.v-champion .po-certnote { display: block; margin-top: 10px; font-size: 17px; color: var(--on-ground-2); }
+
+/* ---------- 5. Research: the journal cover ---------- */
+.v-champion .po-research { text-align: center; }
+.v-champion .po-t1 { font-variation-settings: 'wght' 860, 'wdth' 70; line-height: 0.96; }
+.v-champion .po-t2 { display: block; margin: 0.5em auto 0; max-width: 24em; font-size: clamp(22px, 2.8vw, 43px); line-height: 1.08; font-variation-settings: 'wght' 520, 'wdth' 92; text-wrap: balance; }
+.v-champion .po-abstract { max-width: 31em; margin: clamp(36px, 4.6vw, 68px) auto 0; font-size: clamp(20px, 1.85vw, 28px); line-height: 1.42; text-wrap: pretty; }
+.v-champion .po-keys { max-width: 46em; margin: 26px auto 0; font-size: 16px; line-height: 1.5; font-variation-settings: 'wght' 720, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-champion .po-plinks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); border-top: var(--hair) solid currentColor; border-bottom: var(--hair) solid currentColor; }
+.v-champion .po-plinks li + li { border-left: var(--hair) solid currentColor; }
+.v-champion .po-plinks a {
+  display: flex; align-items: center; justify-content: center; min-height: clamp(76px, 8vw, 120px); padding: 0 12px;
+  font-size: clamp(22px, 2.9vw, 46px); line-height: 1; font-variation-settings: 'wght' 850, 'wdth' 72;
+  transition: background-color 0.2s, color 0.2s;
+}
+.v-champion .po-plinks a:hover, .v-champion .po-plinks a:focus-visible { background: var(--ground); color: var(--sheet); }
+.v-champion .po-plinks a:focus-visible { outline-offset: -8px; outline-color: var(--accent); }
+.v-champion .po-wess { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px clamp(32px, 5vw, 90px); margin-top: clamp(48px, 6vw, 88px); text-align: left; align-items: start; }
+.v-champion .po-wtitle { font-size: clamp(26px, 2.6vw, 40px); line-height: 1; font-variation-settings: 'wght' 850, 'wdth' 74; text-wrap: balance; }
+.v-champion .po-wstatus { margin-top: 10px; font-size: 16px; font-variation-settings: 'wght' 720, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- 6. Work: the run ---------- */
+.v-champion .po-work { padding-right: 0; }
+.v-champion .po-work .po-top { margin-right: var(--gut); margin-bottom: clamp(24px, 3vw, 44px); align-items: center; }
+.v-champion .po-runctl { display: flex; gap: 28px; }
+.v-champion .po-runctl button { min-height: 44px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: inset 0 -3px 0 var(--accent); transition: color 0.2s; }
+.v-champion .po-runctl button:hover { color: var(--accent); }
+.v-champion .po-run {
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding: 4px 0 22px; scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+}
+.v-champion .po-run:focus-visible { outline-offset: -3px; }
+.v-champion .po-run { cursor: grab; }
+.v-champion .po-run.po-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.v-champion .po-run > ul { display: flex; align-items: stretch; gap: 20px; width: max-content; padding-right: var(--gut); }
+.v-champion .po-sheet {
+  width: clamp(330px, 37vw, 560px); scroll-snap-align: start; display: flex; flex-direction: column;
+  padding: 16px clamp(16px, 1.6vw, 24px) 20px; border: var(--hair) solid var(--on-ground);
+}
+.v-champion .po-s0 { background: var(--sheet); color: var(--ground); }
+.v-champion .po-s1 { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.v-champion .po-s2 { background: var(--ground); color: var(--on-ground); }
+.v-champion .po-kind { font-size: 16px; line-height: 1.3; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; padding-bottom: 10px; border-bottom: var(--hair) solid currentColor; }
+.v-champion .po-sheetname { margin: 22px 0 18px; }
+.v-champion .po-sheetname a { display: block; }
+.v-champion .po-sheetname .po-fit { line-height: 0.9; }
+.v-champion .po-sheetname a:hover .po-in, .v-champion .po-sheetname a:focus-visible .po-in { box-shadow: inset 0 -0.09em 0 currentColor; }
+.v-champion .po-sheet img { width: 100%; aspect-ratio: 1200 / 700; object-fit: cover; object-position: top; border: var(--hair) solid currentColor; margin-top: auto; }
+.v-champion .po-sheetline { margin-top: 18px; font-size: 18px; line-height: 1.42; }
+.v-champion .po-stack { margin-top: 10px; font-size: 16px; font-variation-settings: 'wght' 720, 'wdth' 100; }
+.v-champion .po-sheet .po-go { align-self: flex-start; margin-top: 8px; }
+.v-champion .po-nolink { margin-top: 8px; min-height: 44px; display: flex; align-items: center; font-size: 17px; }
+.v-champion .po-flip img { order: -1; margin-top: 0; margin-bottom: 18px; }
+.v-champion .po-flip .po-sheetline { margin-top: auto; }
+
+/* ---------- 7. Live from GitHub ---------- */
+.v-champion .po-toplink { min-height: 44px; display: inline-flex; align-items: center; box-shadow: inset 0 -3px 0 currentColor; text-transform: none; letter-spacing: 0; font-size: 19px; transition: box-shadow 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s; }
+.v-champion .po-toplink:hover { box-shadow: inset 0 -2.6em 0 var(--ground); color: var(--sheet); }
+.v-champion .po-gh .po-top { align-items: center; }
+.v-champion .po-ghgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px clamp(40px, 6vw, 100px); }
+.v-champion .po-live .po-ghgrid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.v-champion .po-repocol { text-align: right; }
+.v-champion .po-repos li + li { margin-top: clamp(14px, 1.8vw, 28px); }
+.v-champion .po-repos a { display: block; }
+.v-champion .po-rname { display: block; font-size: clamp(40px, 13.2vw, 232px); line-height: 0.9; font-variation-settings: var(--display); overflow-wrap: anywhere; padding-bottom: 0.08em; transition: color 0.2s; }
+.v-champion .po-live .po-rname { font-size: clamp(34px, 5.6vw, 92px); }
+.v-champion .po-rdesc { display: block; margin-top: 6px; font-size: 18px; line-height: 1.35; }
+.v-champion .po-repos a:hover .po-rname, .v-champion .po-repos a:focus-visible .po-rname, .v-champion .po-commits a:hover .po-msg { color: var(--ink); }
+.v-champion .po-commits li + li { margin-top: 22px; }
+.v-champion .po-commits a { display: block; }
+.v-champion .po-msg { display: block; font-size: clamp(22px, 2.3vw, 36px); line-height: 1.08; font-variation-settings: 'wght' 780, 'wdth' 78; overflow-wrap: anywhere; transition: color 0.2s; }
+.v-champion .po-meta { display: block; margin-top: 4px; font-size: 17px; }
+
+/* ---------- 8. Today ---------- */
+.v-champion .po-today { background: var(--sheet); }
+.v-champion .po-today .po-yel { padding-bottom: clamp(40px, 5vw, 76px); }
+.v-champion .po-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end; }
+.v-champion .po-day { font-size: clamp(190px, 36vw, 590px); line-height: 0.76; font-variation-settings: 'wght' 900, 'wdth' 62; letter-spacing: -0.02em; margin-left: -0.03em; }
+.v-champion .po-dayword { font-size: clamp(110px, 17vw, 280px); line-height: 0.9; }
+.v-champion .po-date span[aria-hidden] { display: block; font-size: clamp(30px, 4.5vw, 74px); line-height: 0.98; font-variation-settings: var(--display); }
+.v-champion .po-notebody { margin-top: clamp(20px, 2.4vw, 36px); padding-top: 16px; border-top: var(--hair) solid var(--ink); }
+.v-champion .po-notebody p { max-width: 30em; font-size: clamp(20px, 2vw, 31px); line-height: 1.27; font-variation-settings: 'wght' 560, 'wdth' 96; }
+.v-champion .po-notebody p + p { margin-top: 0.7em; }
+.v-champion .po-earlier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 62%); gap: 0 24px; padding: 6px var(--gut) clamp(40px, 5vw, 72px); color: var(--ground); }
+.v-champion .po-earlier .po-h3 { padding-top: 18px; margin: 0; }
+.v-champion .po-earlier li { background: var(--accent); color: var(--ink); }
+.v-champion .po-earlier li + li { margin-top: 6px; }
+.v-champion .po-earlier button { width: 100%; min-height: 60px; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; }
+.v-champion .po-earlier time { font-size: clamp(20px, 2vw, 28px); line-height: 1.1; font-variation-settings: 'wght' 850, 'wdth' 76; }
+.v-champion .po-peek { font-size: 16px; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: inset 0 -2px 0 transparent; transition: box-shadow 0.2s; }
+.v-champion .po-earlier button:hover .po-peek { box-shadow: inset 0 -2px 0 var(--ink); }
+.v-champion .po-earlier button:focus-visible { outline-offset: -5px; }
+.v-champion .po-opened { padding: 4px 20px 22px; }
+.v-champion .po-opened p { font-size: 19px; line-height: 1.45; max-width: 34em; }
+.v-champion .po-opened p + p { margin-top: 0.7em; }
+
+/* ---------- 9. Now, and the small print ---------- */
+.v-champion .po-nowgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px clamp(40px, 6vw, 110px); align-items: end; }
+.v-champion .po-shelves li + li { margin-top: clamp(8px, 1vw, 16px); }
+.v-champion .po-shelves .po-fit { line-height: 0.9; }
+.v-champion .po-reading .po-body { margin-top: 26px; }
+.v-champion .po-club { font-size: clamp(30px, 3.3vw, 52px); line-height: 0.98; font-variation-settings: 'wght' 850, 'wdth' 74; margin-bottom: 14px; text-wrap: balance; }
+.v-champion .po-statusline { margin-top: 30px; padding-top: 16px; border-top: var(--hair) solid currentColor; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.25; font-variation-settings: var(--strong); color: var(--ink); }
+.v-champion .po-off { margin-top: clamp(64px, 8vw, 124px); padding-top: 12px; border-top: var(--hair) solid currentColor; }
+.v-champion .po-offh { font-size: 17px; line-height: 1.3; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-champion .po-offgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px clamp(24px, 3vw, 48px); margin-top: clamp(28px, 3vw, 44px); }
+.v-champion .po-offgrid li { font-size: 17px; line-height: 1.4; }
+.v-champion .po-offgrid li + li { margin-top: 9px; }
+.v-champion .po-offgrid b { font-weight: inherit; font-variation-settings: 'wght' 760, 'wdth' 100; }
+
+/* ---------- 10. The last poster ---------- */
+.v-champion .po-next { padding-top: clamp(40px, 5vw, 76px); padding-bottom: 104px; }
+.v-champion .po-upnext .po-fit, .v-champion .po-venues .po-fit { text-transform: uppercase; font-variation-settings: 'wght' 900, 'wdth' 64; line-height: 0.88; }
+.v-champion .po-upnext { color: var(--accent); }
+.v-champion .po-venues li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px clamp(18px, 2.4vw, 36px); align-items: end; margin-top: clamp(14px, 1.6vw, 24px); }
+.v-champion .po-venuerows { display: block; min-width: 0; }
+.v-champion .po-venuerows .po-fit + .po-fit { margin-top: 10px; }
+.v-champion .po-event { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.15; font-variation-settings: var(--strong); padding-bottom: 0.7em; white-space: nowrap; }
+.v-champion .po-venues li:nth-child(even) { grid-template-columns: auto minmax(0, 1fr); }
+.v-champion .po-venues li:nth-child(even) .po-event { order: -1; }
+.v-champion .po-venues li:nth-child(even) .po-fit { text-align: right; }
+.v-champion .po-venues li:nth-child(even) .po-in { transform-origin: 100% 60%; }
+.v-champion .po-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 16px 24px; margin-top: clamp(48px, 6vw, 92px); padding-top: 14px; border-top: var(--hair) solid var(--on-ground); scroll-margin-top: 16px; }
+.v-champion .po-contacth { font-size: 17px; line-height: 1.3; font-variation-settings: 'wght' 760, 'wdth' 100; text-transform: uppercase; letter-spacing: 0.05em; }
+.v-champion .po-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px clamp(20px, 2.6vw, 44px); }
+.v-champion .po-links li { display: grid; }
+.v-champion .po-label { font-size: 16px; line-height: 1.3; color: var(--on-ground-2); }
+.v-champion .po-links a, .v-champion .po-plain { font-size: 19px; line-height: 1.2; font-variation-settings: var(--strong); min-height: 44px; display: inline-flex; align-items: center; justify-self: start; overflow-wrap: anywhere; transition: color 0.2s; }
+.v-champion .po-links a { box-shadow: inset 0 -2px 0 var(--accent); }
+.v-champion .po-links a:hover { color: var(--accent); }
+.v-champion .po-foot { margin-top: clamp(48px, 6vw, 88px); display: flex; flex-wrap: wrap; gap: 6px 36px; justify-content: flex-end; align-items: center; font-size: 16px; color: var(--on-ground-2); }
+.v-champion .po-foot a { color: var(--on-ground); font-variation-settings: 'wght' 720, 'wdth' 100; min-height: 44px; display: inline-flex; align-items: center; box-shadow: inset 0 -2px 0 var(--accent); }
+.v-champion .po-foot a:hover { color: var(--accent); }
+
+/* ---------- In between ---------- */
+@media (max-width: 1100px) {
+  .v-champion .po-strip { grid-template-columns: auto minmax(0, 1fr); }
+  .v-champion .po-nav { grid-column: 1 / -1; justify-content: flex-start; }
+  .v-champion .po-offgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-champion .po-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-champion .po-certs a { grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); }
+}
+
+/* ---------- Phone: one championship per screen, every line still wall to wall ---------- */
+@media (max-width: 760px) {
+  .v-champion { font-size: 17px; }
+  .v-champion .po-strip { grid-template-columns: minmax(0, 1fr); padding: 12px var(--gut) 4px; gap: 4px; }
+  .v-champion .po-line { font-size: 16px; }
+  .v-champion .po-nav { gap: 0 18px; }
+  .v-champion .po-hero { min-height: 0; }
+  .v-champion .po-wins { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-bottom: 0; }
+  .v-champion .po-year { justify-content: flex-end; }
+  .v-champion .po-when { margin-left: 0; }
+  .v-champion .po-win { padding: 18px 0 16px; min-height: calc(100svh - 176px); }
+  .v-champion .po-win + .po-win { border-left: 0; border-top: var(--hair) solid var(--on-ground); padding: 22px 0 18px; min-height: 100svh; }
+  .v-champion .po-top { font-size: 16px; }
+  .v-champion .po-just p { font-size: 21px; line-height: 1.24; text-align: left; hyphens: manual; font-variation-settings: 'wght' 600, 'wdth' 88; }
+  .v-champion .po-just p + p { text-indent: 1.6em; }
+  .v-champion .po-aside { font-size: 17px; }
+  .v-champion .po-teamfoot, .v-champion .po-nowgrid, .v-champion .po-wess, .v-champion .po-certs, .v-champion .po-ghgrid, .v-champion .po-live .po-ghgrid, .v-champion .po-note, .v-champion .po-contact, .v-champion .po-links { grid-template-columns: minmax(0, 1fr); }
+  .v-champion .po-body, .v-champion .po-sheetline, .v-champion .po-rdesc { font-size: 17px; }
+  .v-champion .po-bill li { grid-template-columns: minmax(0, 1fr); padding-bottom: 14px; }
+  .v-champion .po-detail { text-align: left; padding: 2px 0 0; }
+  .v-champion .po-certs a { grid-template-columns: 104px minmax(0, 1fr); }
+  .v-champion .po-t1 { white-space: normal; font-size: 46px !important; line-height: 0.98; text-wrap: balance; }
+  .v-champion .po-t1 .po-in { display: inline; }
+  .v-champion .po-plinks { grid-template-columns: 1fr 1fr; }
+  .v-champion .po-plinks li + li { border-left: 0; }
+  .v-champion .po-plinks li:nth-child(even) { border-left: var(--hair) solid currentColor; }
+  .v-champion .po-plinks li:nth-child(n + 3) { border-top: var(--hair) solid currentColor; }
+  .v-champion .po-plinks a { font-size: 26px; }
+  .v-champion .po-work { padding-right: var(--gut); }
+  .v-champion .po-work .po-top { margin-right: 0; }
+  .v-champion .po-runctl { display: none; }
+  .v-champion .po-run { overflow: visible; padding: 0; }
+  .v-champion .po-run > ul { flex-direction: column; width: auto; padding-right: 0; gap: 16px; }
+  .v-champion .po-sheet { width: auto; }
+  .v-champion .po-sheet img { margin-top: 0; }
+  .v-champion .po-flip .po-sheetline { margin-top: 18px; }
+  .v-champion .po-day { font-size: 62vw; }
+  .v-champion .po-earlier { grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--gut) + 12%); }
+  .v-champion .po-earlier .po-h3 { padding: 14px 0 10px; }
+  .v-champion .po-venues li, .v-champion .po-venues li:nth-child(even) { grid-template-columns: minmax(0, 1fr); margin-top: 22px; }
+  .v-champion .po-venues li:nth-child(even) .po-event { order: 0; }
+  .v-champion .po-venues li:nth-child(even) .po-fit { text-align: left; }
+  .v-champion .po-event { padding: 6px 0 0; white-space: normal; }
+  .v-champion .po-foot { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-champion *, .v-champion *::before { transition: none !important; }
+  .v-champion .po-certs a:hover img, .v-champion .po-certs a:focus-visible img { transform: none; }
+}
