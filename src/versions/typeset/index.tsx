@@ -272,7 +272,7 @@ export default function Typeset() {
             <h2 className="ts-band__title ts-date" id="today-h">
               {latest ? formatDate(latest.date, { day: 'numeric', month: 'long' }) : 'Today'}
             </h2>
-            {latest && <p className="ts-today-band__year">{formatDate(latest.date, { weekday: 'long', year: 'numeric' })}</p>}
+            {latest && <p className="ts-today-band__year">{`${formatDate(latest.date, { weekday: 'long' })}, ${formatDate(latest.date, { year: 'numeric' })}`}</p>}
           </header>
           <div className="ts-spread ts-note" aria-live="polite">
             {latest ? (
