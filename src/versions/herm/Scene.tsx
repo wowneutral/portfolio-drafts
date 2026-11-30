@@ -1,5 +1,5 @@
 // From draft 63 (The bust), itself remixed from pmndrs/examples "the-three-graces" (MIT): black fog, one hard spot that follows the pointer, SoftShadows, a damped turn and a DOM tag pinned by projection.
-// Changed: the bust is the Three D Scans herm of Plato on the scanned pedestal in plain stone, the dither pass is gone, the studio map adds reflections, and the key swings overhead to rake the chest at Research.
+// Changed: the bust is the Three D Scans herm of Plato on the scanned pedestal in plain stone, the dither pass is gone, the studio map adds reflections, the key swings overhead to rake the chest at Research and then low round his side for the last walls (the base swung its key round him too).
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { SoftShadows, useEnvironment, useGLTF } from '@react-three/drei';
@@ -12,7 +12,7 @@ const DIR = `${import.meta.env.BASE_URL}herm/`;
 const HERM = `${DIR}plato.glb`, PEDESTAL = `${DIR}column03.glb`, LIGHT = `${DIR}studio.hdr`;
 const MIN_YAW = 0.36; // never turns back to look straight at the visitor
 
-const FRONT = new THREE.Vector3(), RAKE = new THREE.Vector3(SCENE.rake.x, SCENE.rake.y, SCENE.rake.z);
+const FRONT = new THREE.Vector3(), RAKE = new THREE.Vector3(), SIDE = new THREE.Vector3();
 const tmp = new THREE.Vector3(), pin = new THREE.Vector3();
 
 const stone = (root: THREE.Object3D, env: THREE.Texture, color?: string) => root.traverse((o) => {
@@ -74,13 +74,18 @@ function Lights() {
   useFrame((_, delta) => {
     const l = sample(scroll.y).light;
     FRONT.set(SCENE.key.x + stage.px * SCENE.key.sway, SCENE.key.y + stage.py, SCENE.key.z);
-    tmp.lerpVectors(FRONT, RAKE, l);
-    // The key follows the pointer quickly, as in the base (0.2); the swing overhead is slower.
+    RAKE.set(SCENE.rake.x, SCENE.rake.y, SCENE.rake.z); SIDE.set(SCENE.side.x, SCENE.side.y, SCENE.side.z);
+    // Three positions, as in the base: front, overhead, then round to the side for the last walls.
+    const m = THREE.MathUtils.clamp(l - 1, 0, 1);
+    if (l <= 1) tmp.lerpVectors(FRONT, RAKE, l); else tmp.lerpVectors(RAKE, SIDE, m);
+    // The key follows the pointer quickly, as in the base (0.2); the swings overhead and round are slower.
     easing.damp3(light.current.position, tmp, l > 0.05 ? 0.6 : 0.2, delta);
     light.current.target.position.set(0, -0.1, 0);
     light.current.target.updateMatrixWorld();
-    easing.damp(light.current, 'angle', THREE.MathUtils.lerp(SCENE.cone.angle, SCENE.cone.rake, l), 0.8, delta);
-    easing.damp(light.current, 'intensity', THREE.MathUtils.lerp(SCENE.key.intensity, SCENE.rake.intensity, l), 0.8, delta);
+    const angle = l <= 1 ? THREE.MathUtils.lerp(SCENE.cone.angle, SCENE.cone.rake, l) : THREE.MathUtils.lerp(SCENE.cone.rake, SCENE.cone.side, m);
+    const power = l <= 1 ? THREE.MathUtils.lerp(SCENE.key.intensity, SCENE.rake.intensity, l) : THREE.MathUtils.lerp(SCENE.rake.intensity, SCENE.side.intensity, m);
+    easing.damp(light.current, 'angle', angle, 0.8, delta);
+    easing.damp(light.current, 'intensity', power, 0.8, delta);
   });
   return (
     <>

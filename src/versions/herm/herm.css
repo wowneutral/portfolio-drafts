@@ -8,7 +8,7 @@ html[data-v="herm"] { background: #0b0b0b; scrollbar-color: #3b3934 #0b0b0b; }
   /* Type */
   --serif: 'Bodoni Moda Variable', 'Bodoni Moda', Didot, serif;
   --sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
-  --name: 520 clamp(4rem, 8vw, 8.2rem)/0.86 var(--serif); --name-case: uppercase;
+  --name: 520 clamp(4rem, 10vw, 10.4rem)/0.86 var(--serif); --name-case: uppercase;
   --title: 500 clamp(2.5rem, 3.5vw, 3.5rem)/1 var(--serif);
   /* Staging: the room's share of the screen (a band on phones), the gutters, the air between walls */
   --room: 44vw; --band: 42svh; --gut: clamp(24px, 4.4vw, 76px); --air: clamp(120px, 19vh, 210px); --hang: 22px;
@@ -64,10 +64,11 @@ html[data-v="herm"] { background: #0b0b0b; scrollbar-color: #3b3934 #0b0b0b; }
 /* Debate: two tall title panels, one per championship */
 .v-herm .panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hang); }
 .v-herm .panel { container-type: inline-size; aspect-ratio: 4 / 5; display: grid; align-content: space-between; padding: 22px 24px 26px; background: var(--panel); color: var(--panel-ink); }
-.v-herm .champ { font: 500 clamp(1.8rem, 20cqi, 6rem)/0.95 var(--serif); font-optical-sizing: auto; letter-spacing: -0.03em; }
-.v-herm .panel-foot { display: grid; gap: 4px; }
-.v-herm .event { font: 660 clamp(1.15rem, 6.6cqi, 1.5rem)/1.2 var(--sans); }
-.v-herm .where { font: italic 500 clamp(1.25rem, 7cqi, 1.6rem)/1.2 var(--serif); color: var(--panel-soft); }
+.v-herm .panel-title { display: grid; gap: 5cqi; }
+.v-herm .champ { font: 500 clamp(1.8rem, 21cqi, 6.4rem)/0.95 var(--serif); font-optical-sizing: auto; letter-spacing: -0.03em; }
+/* The event is the second line of the title, not a caption: the whole result reads at display size. */
+.v-herm .event { font: 500 clamp(1.5rem, 11.4cqi, 3.5rem)/1.02 var(--serif); font-optical-sizing: auto; letter-spacing: -0.02em; white-space: nowrap; }
+.v-herm .where { font: italic 500 clamp(1.25rem, 7.4cqi, 1.7rem)/1.2 var(--serif); color: var(--panel-soft); padding-top: 12px; border-top: 1px solid rgba(11, 11, 11, 0.22); }
 .v-herm .team { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 34px; margin-top: 44px; }
 .v-herm .team-head, .v-herm .team-text { display: grid; gap: 10px; align-content: start; }
 .v-herm .next { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 34px; margin-top: 30px; align-items: baseline; }
@@ -198,8 +199,8 @@ html[data-v="herm"] { background: #0b0b0b; scrollbar-color: #3b3934 #0b0b0b; }
   .v-herm .flow-tag { display: block; justify-self: start; }
   .v-herm .col { width: 100%; padding: var(--band) var(--gut) 0; }
   .v-herm .wall { scroll-margin-top: calc(var(--band) - 48px); }
-  .v-herm .hero { min-height: calc(100svh - var(--band)); padding-bottom: 76px; align-content: start; gap: 22px; }
-  .v-herm .name { font-size: clamp(3.3rem, 17vw, 5rem); margin-top: 6px; }
+  .v-herm .hero { min-height: calc(100svh - var(--band)); padding-bottom: 76px; align-content: start; gap: 18px; }
+  .v-herm .name { font-size: clamp(3.3rem, 18vw, 6.2rem); margin-top: 4px; }
   .v-herm .epi { padding-left: 8%; }
   .v-herm .ladders li:nth-child(2) { margin-left: 8%; }
   .v-herm .ladders li:nth-child(3) { margin-left: 16%; }
@@ -211,7 +212,7 @@ html[data-v="herm"] { background: #0b0b0b; scrollbar-color: #3b3934 #0b0b0b; }
 @media (max-width: 600px) {
   .v-herm .aside-row, .v-herm .team, .v-herm .next, .v-herm .walltext, .v-herm .wess, .v-herm .pair, .v-herm .lists, .v-herm .register > li { grid-template-columns: 1fr; }
   .v-herm .panels { grid-template-columns: 1fr; }
-  .v-herm .panel { aspect-ratio: 16 / 11; padding: 16px 18px 18px; }
+  .v-herm .panel { aspect-ratio: 5 / 4; padding: 16px 18px 18px; }
   .v-herm .champ { font-size: clamp(2.6rem, 22cqi, 6rem); }
   /* The salon hang becomes one column of alternating widths, left then right. */
   .v-herm .hang { row-gap: 64px; }

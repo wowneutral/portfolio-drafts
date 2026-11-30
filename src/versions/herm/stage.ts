@@ -12,8 +12,9 @@ export const SCENE = {
   camera: { pos: [0, 0.35, 9], look: [0, 0.05, 0] },
   bandCamera: { pos: [0, 0.95, 6.6], look: [0, 0.72, 0] }, // the band on phones frames the herm and the top of the pedestal
   key: { x: -1.4, y: 6.5, z: 5, sway: 1.5, intensity: 3.6 }, // above left; follows the pointer by `sway`
-  cone: { angle: 0.26, rake: 0.17, penumbra: 0.75 }, // narrow enough that the pool of light dies before the edge of the room, tighter still from overhead
-  rake: { x: 0.8, y: 6.6, z: 2.4, intensity: 7.5 }, // overhead, grazing the chest so the inscription stands in relief
+  cone: { angle: 0.26, rake: 0.19, side: 0.29, penumbra: 0.75 }, // narrow enough that the pool of light dies before the edge of the room, tighter still from overhead
+  rake: { x: 1.8, y: 6.0, z: 3.6, intensity: 5.4 }, // overhead and a little to his front, grazing the chest so the inscription stands in relief
+  side: { x: -6.2, y: 3.6, z: 2.2, intensity: 4.4 }, // low from the left for the last walls, as the base swung its key round: the back of the marble is raked, half in shadow
   fill: 0.08,
   env: 0.1, // studio.hdr on the stone only: reflections and a little bounce, never the floor
   near: 0.09, // radians added as the pointer comes near
@@ -27,20 +28,20 @@ export const BAND = '(max-width: 1000px)';
 export type Key = { y: number; yaw: number; light: number };
 export const stage = { keys: [] as Key[], px: -1.2, py: 0, loaded: false, onLoad: null as null | (() => void), kick: 0 };
 
-/** Yaw is radians away from the visitor (0 faces you); light 0 = the key from above left, 1 = the rake. Keys are section ids. */
+/** Yaw is radians away from the visitor (0 faces you); light 0 = the key from above left, 1 = the rake, 2 = low from the side. Keys are section ids. */
 export const PLAN: Record<string, Omit<Key, 'y'>> = {
   top: { yaw: 0.42, light: 0 },
   about: { yaw: 0.62, light: 0 },
-  debate: { yaw: 0.9, light: 0.1 },
-  research: { yaw: 1.0, light: 1 },
-  wessobrunn: { yaw: 1.28, light: 1 },
-  work: { yaw: 1.78, light: 0.15 },
-  today: { yaw: 2.1, light: 0 },
-  github: { yaw: 2.3, light: 0 },
-  now: { yaw: 2.5, light: 0 },
-  record: { yaw: 2.7, light: 0 },
-  off: { yaw: 2.92, light: 0 },
-  contact: { yaw: Math.PI, light: 0 },
+  debate: { yaw: 0.78, light: 0.1 },
+  research: { yaw: 0.92, light: 1 },
+  wessobrunn: { yaw: 1.3, light: 1 },
+  work: { yaw: 1.78, light: 1.5 },
+  today: { yaw: 2.1, light: 2 },
+  github: { yaw: 2.3, light: 2 },
+  now: { yaw: 2.5, light: 2 },
+  record: { yaw: 2.7, light: 2 },
+  off: { yaw: 2.92, light: 2 },
+  contact: { yaw: Math.PI, light: 2 },
 };
 
 export function sample(y: number) {

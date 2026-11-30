@@ -137,11 +137,12 @@ export default function Herm() {
           <ol className="panels">
             {DEBATE.wins.map((w) => (
               <li key={w.where} className="panel">
-                <p className="champ">{w.title}</p>
-                <p className="panel-foot">
-                  <span className="event">{w.event}</span>
-                  <span className="where">{w.where}, {w.when}</span>
+                <p className="panel-title">
+                  <span className="champ">{w.title}</span>
+                  {/* The division on its own line, Lincoln-Douglas unbroken under it. */}
+                  <span className="event">{w.event.split(' ')[0]}<br />{w.event.split(' ').slice(1).join(' ')}</span>
                 </p>
+                <p className="where">{w.where}, {w.when}</p>
               </li>
             ))}
           </ol>
