@@ -1,0 +1,194 @@
+/* From Codrops InlineHoverReveals (github.com/codrops/InlineHoverReveals, MIT): the parts of css/base.css and css/variations/entry.css this draft uses, scoped to .v-carry. */
+
+/* One 12-column grid for every section, from 53em (css/base.css) */
+.v-carry .variation {
+	position: relative;
+	display: grid;
+	grid-template-columns: 100%;
+	column-gap: var(--gutter);
+	align-content: start;
+	row-gap: 120px;
+	padding: 15px 0 180px;
+	border-top: 1px solid var(--color-line);
+}
+
+.v-carry .variation > * {
+	min-width: 0;
+}
+
+.v-carry .variation__title {
+	margin: 0;
+	font-family: var(--sans);
+	font-size: var(--size-label);
+	font-weight: 550;
+	line-height: var(--leading-label);
+	color: var(--color-strong);
+}
+
+/* The type: a small label over each passage, statements set large and tight
+   so a few lines read as one piece. The hierarchy comes from size. */
+.v-carry .label {
+	margin: 0 0 15px;
+	font-family: var(--sans);
+	font-size: var(--size-label);
+	font-weight: 450;
+	line-height: var(--leading-label);
+	color: var(--color-text);
+}
+
+.v-carry .statement {
+	margin: 0;
+	font-family: var(--serif);
+	font-size: var(--size-statement);
+	font-weight: var(--weight-text);
+	line-height: var(--leading-statement);
+	letter-spacing: var(--tracking-statement);
+	color: var(--color-strong);
+}
+
+/* The label, the statement and its cards; the cards are placed against it (the base's .block) */
+.v-carry .passage {
+	position: relative;
+}
+
+/* A word in the statement that opens a card (a trigger) points to it with
+   aria-describedby. Here it is a button in the accent, with an underline that
+   comes up to full on hover, as the base's underlined trigger does. The line is
+   drawn, not a text decoration, since the look splits the trigger into words. */
+.v-carry .term {
+	position: relative;
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	letter-spacing: inherit;
+	color: var(--color-dim);
+	cursor: pointer;
+	/* a word and its card are one thing, so a term never breaks over two lines */
+	white-space: nowrap;
+}
+
+.v-carry .term::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0.1em;
+	height: max(1px, 0.05em);
+	background: currentColor;
+	opacity: 0.4;
+	transition: opacity 0.3s;
+}
+
+.v-carry .term:hover::after,
+.v-carry .term.is-open::after {
+	opacity: 1;
+}
+
+.v-carry .term:focus-visible {
+	outline: 2px solid var(--color-dim);
+	outline-offset: 4px;
+}
+
+.v-carry .card {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	width: max-content;
+	max-width: min(300px, 100vw - 2 * var(--margin));
+	/* a card takes the pointer only while it is open (the script sets it) */
+	pointer-events: none;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.v-carry .card__label,
+.v-carry .card__text {
+	display: block;
+}
+
+@media screen and (min-width: 53em) {
+	.v-carry .variation {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+	.v-carry .variation > * {
+		grid-column: 1 / -1;
+	}
+}
+
+/* 05 Entry: the trigger's words rise out of the paragraph and become a
+   title, with a smaller description right under it, while the rest of the
+   text fades and blurs (entry.ts) */
+
+/* how faint and blurred the rest of the text gets while a card is open;
+   entry.ts reads these too, so the words match it */
+.v-carry [data-variation='entry'] {
+	--fade: 0.12;
+	--blur: 6px;
+}
+
+/* the rest of the text, faint and blurred while a card is open. It comes back
+   into focus as the trigger's words fall back in: in the same time
+   (--fall-duration, set by the script from its fallDuration) and on the
+   same curve, GSAP's power3.inOut */
+.v-carry [data-variation='entry'] .statement,
+.v-carry [data-variation='entry'] .passage > .label {
+	transition:
+		opacity var(--fall-duration, 0.5s) cubic-bezier(0.76, 0, 0.24, 1),
+		filter var(--fall-duration, 0.5s) cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.v-carry [data-variation='entry'] .passage.is-reading .statement,
+.v-carry [data-variation='entry'] .passage.is-reading > .label {
+	opacity: var(--fade);
+	filter: blur(var(--blur));
+	transition:
+		opacity 0.5s,
+		filter 0.5s;
+}
+
+/* as wide as its title or its description, whichever is wider (the script keeps it inside the paragraph) */
+.v-carry [data-variation='entry'] .card {
+	width: max-content;
+}
+
+/* the title, the trigger's own words, at the statement's size and in its face */
+.v-carry [data-variation='entry'] .card__label {
+	font-family: var(--serif);
+	font-size: var(--size-statement);
+	font-weight: var(--weight-text);
+	line-height: var(--leading-statement);
+	letter-spacing: var(--tracking-statement);
+}
+
+/* in the trigger's colour, a little apart from the description */
+.v-carry [data-variation='entry'] .card__label {
+	margin-bottom: 15px;
+	color: var(--color-dim);
+}
+
+/* the description, smaller, at the cards' text size. The base sets it in lower case; his entries
+   hold names and titles, so they keep their capitals. */
+.v-carry [data-variation='entry'] .card__text {
+	/* narrower than the column: 400px at 1440, 320px on phones */
+	max-width: calc(var(--size-small) * 20);
+	font-family: var(--sans);
+	font-size: var(--size-small);
+	line-height: var(--leading-small);
+	letter-spacing: -0.01em;
+	color: var(--color-link);
+}
+
+/* with reduced motion the paragraph steps aside and comes back without a fade */
+@media (prefers-reduced-motion: reduce) {
+	.v-carry [data-variation='entry'] .statement,
+	.v-carry [data-variation='entry'] .passage > .label,
+	.v-carry [data-variation='entry'] .passage.is-reading .statement,
+	.v-carry [data-variation='entry'] .passage.is-reading > .label,
+	.v-carry .term::after {
+		transition: none;
+	}
+}
