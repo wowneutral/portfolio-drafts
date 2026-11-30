@@ -1,0 +1,240 @@
+/* Draft 131, The riso. One sheet of pale blue paper, one blue ink, near-black text. */
+html[data-v="riso"] { background: #dfe6ff; }
+
+.v-riso {
+  /* What a variation changes: palette, type, staging. */
+  --paper: #dfe6ff;
+  --ink: #3d5afe;
+  --text: #10142b;
+  --tip: #ffffff;
+  --on-ink: #ffffff;
+  --display: 'Archivo Variable', 'Arial Black', sans-serif;
+  --body: 'Newsreader Variable', Georgia, serif;
+  --pad: clamp(20px, 4.6vw, 76px);
+  --band: 50vh;           /* the name plate on the first screen and at the close */
+  --close: 46vh;          /* the print at the end */
+  --plate: 78vh;          /* a single-object plate beside its copy */
+  --gap: clamp(72px, 13vh, 150px);
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.v-riso ::selection { background: var(--ink); color: var(--on-ink); }
+.v-riso :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.v-riso a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.v-riso b { font-weight: inherit; }
+
+/* The press: one canvas behind the sheet. It never takes the pointer. */
+.v-riso .r-press { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 0; pointer-events: none; }
+.v-riso .r-hero, .v-riso main, .v-riso .r-foot { position: relative; z-index: 1; }
+
+/* A plate is an empty place on the sheet. */
+.v-riso .r-plate { position: relative; min-width: 0; }
+.v-riso .r-turns { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.v-riso .r-turns:active { cursor: grabbing; }
+.v-riso .r-plate:focus-visible { outline: 2px dashed var(--ink); outline-offset: 6px; }
+.v-riso.is-print .r-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ------------------------------------------------ first screen */
+.v-riso .r-hero { display: grid; grid-template-rows: auto minmax(var(--band), 1fr) auto; min-height: 100svh; padding: 1.6vh var(--pad) 5.6rem; }
+.v-riso .r-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.2rem; font-family: var(--display); font-weight: 650; font-size: 17px; }
+.v-riso .r-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.v-riso .r-nav a:hover { color: var(--on-ink); background: var(--ink); text-decoration-color: transparent; box-shadow: 0 0 0 0.35em var(--ink); }
+.v-riso .r-under { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem clamp(32px, 6vw, 110px); align-items: end; }
+.v-riso .r-line { font-size: clamp(24px, 2.7vw, 40px); line-height: 1.16; font-weight: 450; letter-spacing: -0.012em; max-width: 24em; text-wrap: balance; }
+.v-riso .r-hint { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; color: var(--ink); text-transform: uppercase; letter-spacing: -0.005em; }
+
+/* ------------------------------------------------ shared */
+.v-riso .r-sec { padding: var(--gap) var(--pad) 0; }
+.v-riso h2 { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 6.6vw, 100px); line-height: 0.9; letter-spacing: -0.022em; text-transform: uppercase; color: var(--ink); margin: 0 0 0.55em; text-wrap: balance; }
+.v-riso .r-lede { font-size: clamp(21px, 1.72vw, 26px); line-height: 1.42; max-width: 31em; margin: 0 0 1em; }
+.v-riso .r-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 700; font-size: 18px; }
+.v-riso .r-link:hover, .v-riso .r-contact a:hover, .v-riso .r-sheet a:hover { color: var(--on-ink); background: var(--ink); text-decoration-color: transparent; }
+
+.v-riso .r-split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(32px, 6vw, 110px); align-items: start; }
+.v-riso .r-split.r-flip { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); }
+.v-riso .r-fig { position: sticky; top: 9vh; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: var(--plate); }
+
+/* ------------------------------------------------ about */
+.v-riso .r-aside { font-style: italic; font-size: 20px; max-width: 30em; margin-top: 2.2em; }
+.v-riso .r-verdict { margin-top: 1.4rem; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 2.9vw, 44px); line-height: 0.98; letter-spacing: -0.015em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.v-riso .r-verdict span { display: block; margin-bottom: 0.5rem; font-weight: 650; font-size: 16px; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--text); }
+
+/* ------------------------------------------------ debate: CHAMPION, twice */
+.v-riso .r-debate h2 { margin-bottom: 0.35em; }
+.v-riso .r-win { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 2rem; margin-bottom: clamp(36px, 7vh, 80px); }
+.v-riso .r-word { grid-column: 1 / -1; aspect-ratio: 9 / 1.1; margin-bottom: clamp(14px, 2.4vh, 28px); }
+.v-riso .r-win h3 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4.3vw, 66px); line-height: 1; letter-spacing: -0.02em; color: var(--text); }
+.v-riso .r-win > p { font-size: clamp(22px, 2.3vw, 36px); line-height: 1.1; font-style: italic; text-align: right; }
+.v-riso .r-flatword { display: block; font-family: var(--display); font-weight: 900; font-size: 15.6vw; line-height: 0.8; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); }
+.v-riso .r-after { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 110px); margin-top: clamp(56px, 10vh, 120px); }
+.v-riso .r-after h3 { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.95; }
+.v-riso .r-next h3 { font-size: 22px; margin-bottom: 1.1rem; }
+.v-riso .r-next p { font-size: 20px; margin-bottom: 1.2rem; }
+.v-riso .r-next b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(30px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); }
+.v-riso .r-team h3 { font-size: clamp(44px, 6.6vw, 100px); color: var(--ink); letter-spacing: -0.022em; }
+.v-riso .r-role { font-family: var(--display); font-weight: 750; font-size: 22px; margin: 0.6rem 0 1rem; }
+.v-riso .r-team p:not(.r-role) { font-size: 21px; line-height: 1.42; max-width: 30em; margin-bottom: 0.8em; }
+
+/* ------------------------------------------------ research */
+.v-riso .r-paper h3 { font-size: clamp(28px, 3.1vw, 46px); line-height: 1.1; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 0.5em; }
+.v-riso .r-meta { font-family: var(--display); font-weight: 650; font-size: 16px; letter-spacing: 0.02em; margin-bottom: 1.2em; }
+.v-riso blockquote { margin: 2.2rem 0; max-width: 26em; }
+.v-riso blockquote p { font-style: italic; font-size: clamp(25px, 2.3vw, 34px); line-height: 1.18; color: var(--ink); }
+.v-riso blockquote cite { display: block; margin-top: 0.6rem; font-family: var(--display); font-style: normal; font-weight: 650; font-size: 16px; }
+.v-riso .r-ladders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 2.2rem 0; font-size: 17px; line-height: 1.35; }
+.v-riso .r-ladders b { display: block; font-family: var(--display); font-weight: 800; font-size: 19px; line-height: 1.15; }
+.v-riso .r-ladders span { display: block; font-style: italic; margin: 0.15em 0 0.3em; }
+.v-riso .r-keys { font-size: 20px; max-width: 32em; }
+.v-riso .r-keys b { display: block; font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: 0.02em; margin-bottom: 0.2em; }
+.v-riso .r-links { display: flex; flex-wrap: wrap; gap: 0 1.8rem; margin-top: 1.2rem; }
+.v-riso .r-prayer { margin-top: clamp(48px, 8vh, 90px); max-width: 34em; }
+.v-riso .r-prayer h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; font-weight: 500; margin-bottom: 0.3em; }
+
+/* ------------------------------------------------ work: printed matter, tipped onto the sheet */
+.v-riso .r-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 0 clamp(32px, 6vw, 110px); align-items: end; margin-bottom: clamp(40px, 8vh, 90px); }
+.v-riso .r-head h2 { margin-bottom: 0; }
+.v-riso .r-head .r-lede { margin: 0; }
+.v-riso .r-tips { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.4vw; row-gap: clamp(56px, 9vh, 120px); align-items: start; }
+.v-riso .r-tip { grid-column: var(--start) / span var(--span); margin-top: var(--drop); padding: 14px 14px 20px; background: var(--tip); transform: rotate(var(--turn)); box-shadow: 0 1px 0 rgba(16, 20, 43, 0.1), 0 26px 34px -24px rgba(16, 20, 43, 0.5); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.v-riso .r-tip:hover, .v-riso .r-tip:focus-within { transform: rotate(0deg) translateY(-6px); box-shadow: 0 1px 0 rgba(16, 20, 43, 0.1), 0 40px 44px -28px rgba(16, 20, 43, 0.5); }
+.v-riso .r-tip img { display: block; width: 100%; height: auto; outline: 1px solid rgba(16, 20, 43, 0.14); outline-offset: -1px; }
+.v-riso .r-tiptext { padding: 18px 6px 0; max-width: 34em; }
+.v-riso .r-kind { font-family: var(--display); font-weight: 700; font-size: 14.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+.v-riso .r-tip h3 { font-family: var(--display); font-weight: 900; font-size: clamp(27px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); margin: 0.15em 0 0.35em; }
+.v-riso .r-tiptext p:not([class]) { font-size: 18px; line-height: 1.42; }
+.v-riso .r-stack { font-family: var(--display); font-weight: 600; font-size: 15.5px; margin-top: 0.7em; }
+.v-riso .r-nolink { display: flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 600; font-size: 16px; font-style: italic; }
+
+/* ------------------------------------------------ today, and the run sheet from GitHub */
+.v-riso .r-note { min-height: 12rem; }
+.v-riso .r-date time { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(58px, 8.6vw, 132px); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase; color: var(--ink); }
+.v-riso .r-date span { display: block; margin: 0.9rem 0 1.4rem; font-family: var(--display); font-weight: 650; font-size: 17px; }
+.v-riso .r-big { font-size: clamp(24px, 2.35vw, 35px); line-height: 1.26; letter-spacing: -0.008em; max-width: 24em; margin-bottom: 0.7em; }
+.v-riso .r-earlier { margin-top: 1.6rem; max-width: 36em; }
+.v-riso .r-earlier summary { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; cursor: pointer; list-style: none; font-family: var(--display); font-weight: 750; font-size: 18px; text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.v-riso .r-earlier summary::-webkit-details-marker { display: none; }
+.v-riso .r-earlier summary::after { content: '+'; font-weight: 900; color: var(--text); }
+.v-riso .r-earlier[open] summary::after { content: '\2212'; }
+.v-riso .r-earlier summary:hover { color: var(--on-ink); background: var(--ink); }
+.v-riso .r-earlier summary:hover::after { color: var(--on-ink); }
+.v-riso .r-earlier li { margin-top: 1.3rem; font-size: 19px; }
+.v-riso .r-earlier time { display: block; font-family: var(--display); font-weight: 800; font-size: 16px; margin-bottom: 0.15em; }
+.v-riso .r-run { margin-top: var(--gap); }
+.v-riso .r-runline { font-size: 21px; line-height: 1.4; max-width: 30em; margin-bottom: 1.6rem; }
+.v-riso .r-runline b { font-family: var(--display); font-weight: 900; font-size: 1.7em; color: var(--ink); line-height: 1; }
+.v-riso .r-sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); padding-top: 1.5rem; border-top: 3px solid var(--ink); }
+.v-riso .r-sheet h3 { font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.8rem; }
+.v-riso .r-sheet li { margin-bottom: 1.5rem; font-size: 18px; line-height: 1.38; }
+.v-riso .r-sheet li a { display: inline-block; padding: 0.42em 0; line-height: 1.25; }
+.v-riso .r-sheet .r-repo { font-family: var(--display); font-weight: 850; font-size: clamp(23px, 2.1vw, 31px); letter-spacing: -0.015em; line-height: 1.1; }
+.v-riso .r-sheet span, .v-riso .r-sheet em { display: block; }
+.v-riso .r-sheet em { margin-top: 0.3em; font-family: var(--display); font-style: normal; font-weight: 650; font-size: 14.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+.v-riso .r-sheet li > span { font-size: 17px; }
+
+.v-riso .r-cap { margin-top: 1rem; font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.35; max-width: 26em; }
+
+/* ------------------------------------------------ now: a flyer, the one ink laid solid */
+.v-riso .r-now { position: relative; z-index: 1; margin-top: var(--gap); padding: clamp(64px, 12vh, 130px) var(--pad); background: var(--ink); color: var(--on-ink); }
+.v-riso .r-now ::selection { background: var(--on-ink); color: var(--ink); }
+.v-riso .r-now :focus-visible { outline-color: var(--on-ink); }
+.v-riso .r-flyer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2.4vw; }
+.v-riso .r-flyer h2 { grid-column: 1 / -1; color: var(--on-ink); font-size: clamp(50px, 10.4vw, 168px); line-height: 0.86; margin-bottom: 0.4em; }
+.v-riso .r-club { grid-column: 1 / span 5; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.24; }
+.v-riso .r-reading { grid-column: 7 / -1; }
+.v-riso .r-reading h3 { font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.v-riso .r-reading p { font-size: 21px; line-height: 1.4; max-width: 26em; margin-bottom: 1.3rem; }
+.v-riso .r-reading li { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 4.3vw, 66px); line-height: 0.98; letter-spacing: -0.022em; text-transform: uppercase; }
+.v-riso .r-status { grid-column: 1 / span 9; margin-top: clamp(48px, 9vh, 100px); font-style: italic; font-size: clamp(24px, 2.5vw, 38px); line-height: 1.2; text-wrap: balance; }
+
+/* ------------------------------------------------ record */
+.v-riso .r-record { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0 clamp(32px, 6vw, 110px); align-items: start; }
+.v-riso .r-record h2 { grid-column: 1 / -1; }
+.v-riso .r-bill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem clamp(24px, 3vw, 48px); }
+.v-riso .r-bill b { display: block; font-family: var(--display); font-weight: 750; font-size: 20px; line-height: 1.18; }
+.v-riso .r-bill span { display: block; font-style: italic; font-size: 19px; }
+.v-riso .r-bill .r-top { grid-column: 1 / -1; }
+.v-riso .r-bill .r-top b { font-weight: 900; font-size: clamp(30px, 3.9vw, 60px); line-height: 0.96; letter-spacing: -0.022em; text-transform: uppercase; color: var(--ink); }
+.v-riso .r-bill .r-top span { font-size: clamp(22px, 2vw, 28px); margin-top: 0.2em; }
+.v-riso .r-certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.4rem; align-items: start; }
+.v-riso .r-cert { display: block; padding: 10px 10px 14px; background: var(--tip); text-decoration: none; transform: rotate(var(--turn)); box-shadow: 0 1px 0 rgba(16, 20, 43, 0.1), 0 26px 34px -24px rgba(16, 20, 43, 0.5); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.v-riso .r-cert:nth-child(2) { margin-top: 3.2rem; }
+.v-riso .r-cert:hover, .v-riso .r-cert:focus-visible { transform: rotate(0deg) translateY(-6px); }
+.v-riso .r-cert img { display: block; width: 100%; height: auto; }
+.v-riso .r-cert span { display: block; padding-top: 10px; font-size: 16px; line-height: 1.3; }
+.v-riso .r-cert b { display: block; font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.v-riso .r-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.2rem; font-size: 17px; line-height: 1.25; }
+.v-riso .r-stats b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(34px, 3.6vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+
+/* ------------------------------------------------ off the record */
+.v-riso .r-off h2 { font-size: clamp(34px, 4vw, 60px); }
+.v-riso .r-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(24px, 3vw, 48px); }
+.v-riso .r-cols h3 { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.v-riso .r-cols li { font-size: 18px; line-height: 1.36; margin-bottom: 0.7em; }
+.v-riso .r-cols li b { display: block; font-family: var(--display); font-weight: 700; font-size: 17px; }
+
+/* ------------------------------------------------ the close: the whole print again, Contact beneath */
+.v-riso .r-close .r-band { height: var(--close); margin-bottom: clamp(20px, 4vh, 44px); }
+.v-riso .r-contact { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 80px); align-items: start; }
+.v-riso .r-contact h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1; margin: 0.42em 0 0; }
+.v-riso .r-contact ul { display: flex; flex-wrap: wrap; gap: 0.5rem clamp(24px, 3vw, 48px); }
+.v-riso .r-contact span { display: block; font-family: var(--display); font-weight: 650; font-size: 15px; }
+.v-riso .r-contact a, .v-riso .r-contact b { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-weight: 800; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.1; letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.v-riso .r-foot { padding: clamp(28px, 5vh, 56px) var(--pad) 7rem; font-family: var(--display); font-weight: 500; font-size: 16px; line-height: 1.5; }
+.v-riso .r-foot p { max-width: 62em; }
+.v-riso .r-foot p:first-child { font-weight: 800; }
+
+/* ------------------------------------------------ no WebGL, or reduced motion: the same sheet in flat type */
+.v-riso.is-flat .r-hero { grid-template-rows: auto auto auto; min-height: 0; row-gap: 3vh; }
+.v-riso.is-flat .r-band, .v-riso.is-flat .r-close .r-band { height: auto; }
+.v-riso.is-flat .r-name { font-family: var(--display); font-weight: 900; font-size: clamp(76px, 19.5vw, 320px); line-height: 0.82; letter-spacing: -0.03em; text-transform: uppercase; color: var(--ink); }
+.v-riso.is-flat .r-word { aspect-ratio: auto; }
+.v-riso.is-flat .r-fig { position: static; height: auto; display: block; }
+.v-riso.is-flat .r-fig .r-plate { display: none; }
+.v-riso.is-flat .r-split:not(#about) { grid-template-columns: minmax(0, 1fr); }
+.v-riso.is-flat .r-split:not(#about) .r-fig { display: none; }
+.v-riso.is-flat .r-verdict { margin-top: 0; }
+
+/* ------------------------------------------------ phone: each plate is a band above its copy */
+@media (max-width: 760px) {
+  .v-riso { font-size: 17px; --band: 46vh; --plate: 46vh; --close: 34vh; --gap: clamp(64px, 10vh, 96px); }
+  .v-riso .r-hero { padding-top: 1vh; }
+  .v-riso .r-nav { justify-content: flex-start; gap: 0 1.1rem; font-size: 16px; }
+  .v-riso .r-nav .r-wide { display: none; }
+  .v-riso .r-close { display: flex; flex-direction: column; }
+  .v-riso .r-close .r-band { order: 2; width: 100%; margin: 2.2rem 0 0; }
+  .v-riso .r-contact ul { flex-direction: column; gap: 0.7rem; }
+  .v-riso .r-contact h2 { margin: 0 0 0.6em; }
+  .v-riso .r-under, .v-riso .r-split, .v-riso .r-split.r-flip, .v-riso .r-after, .v-riso .r-head, .v-riso .r-record, .v-riso .r-contact { grid-template-columns: minmax(0, 1fr); }
+  .v-riso .r-fig { position: static; order: -1; height: auto; grid-template-rows: var(--plate) auto; }
+  .v-riso .r-split { gap: 28px; }
+  .v-riso .r-win { grid-template-columns: minmax(0, 1fr); }
+  .v-riso .r-win > p { text-align: left; margin-top: 0.3em; }
+  .v-riso .r-word { aspect-ratio: 9 / 1.6; }
+  .v-riso .r-ladders { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .v-riso .r-head { gap: 1.2rem; }
+  .v-riso .r-tips { row-gap: 44px; }
+  .v-riso .r-tip { grid-column: 1 / -1; margin-top: 0; width: 92%; padding: 10px 10px 16px; }
+  .v-riso .r-tip:nth-child(even) { justify-self: end; }
+  .v-riso .r-tip:nth-child(3n) { width: 100%; }
+  .v-riso .r-sheet { grid-template-columns: minmax(0, 1fr); }
+  .v-riso .r-flyer { display: block; }
+  .v-riso .r-club { margin-bottom: 2.6rem; }
+  .v-riso .r-record { row-gap: 3rem; }
+  .v-riso .r-bill { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  .v-riso .r-cols { grid-template-columns: minmax(0, 1fr); }
+  .v-riso .r-certs { gap: 1.2rem 0.9rem; }
+  .v-riso.is-flat .r-fig { order: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-riso .r-tip, .v-riso .r-cert { transition: none; }
+}
