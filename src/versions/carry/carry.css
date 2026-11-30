@@ -154,6 +154,22 @@ html[data-v='carry'] {
 	text-decoration-color: currentColor;
 }
 
+/* The base sets 20px entries under a 36px statement. His paragraphs are set larger, so the entries grow with
+   them and keep the base's proportion instead of shrinking to a footnote under the lifted word. */
+.v-carry .cards {
+	--size-entry: clamp(var(--size-small), calc(var(--size-statement) * 0.4), 2rem);
+}
+
+.v-carry [data-variation] .cards .card__text {
+	max-width: calc(var(--size-entry) * 21);
+	font-size: var(--size-entry);
+	line-height: 1.28;
+}
+
+.v-carry [data-variation] .cards .card__label {
+	margin-bottom: calc(var(--size-entry) * 0.6);
+}
+
 .v-carry .card__text .out {
 	white-space: nowrap;
 }
@@ -312,8 +328,6 @@ html[data-v='carry'] {
 .v-carry .team {
 	display: grid;
 	gap: 24px var(--gutter);
-	padding-top: 30px;
-	border-top: 1px solid var(--rule);
 }
 
 .v-carry .team p + p {
@@ -362,8 +376,6 @@ html[data-v='carry'] {
 .v-carry .paper__ladders {
 	display: grid;
 	gap: 30px var(--gutter);
-	padding-top: 30px;
-	border-top: 1px solid var(--rule);
 }
 
 .v-carry .paper__links {
@@ -549,13 +561,16 @@ html[data-v='carry'] {
 	margin-top: 0.45em;
 }
 
+/* what he likes and what he does not are his voice: set as large as the record's running text */
+.v-carry .off > div:nth-child(-n + 2) .reading {
+	font-size: var(--size-mid);
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+}
+
 /* The ending: his line, every word a way to reach him */
 .v-carry .closing {
 	padding-bottom: 120px;
-}
-
-.v-carry .closing .is-display {
-	padding-top: 6svh;
 }
 
 .v-carry .reach {
@@ -763,11 +778,17 @@ html[data-v='carry'] {
 	}
 
 	.v-carry .off {
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: 1fr 1fr;
+		row-gap: 90px;
 	}
 
+	/* the page ends as it began: small type at the top, his sentence against the bottom of the screen */
 	.v-carry .closing {
+		grid-template-rows: auto auto 1fr;
 		min-height: 100svh;
+	}
+	.v-carry .closing > .passage {
+		align-self: end;
 	}
 }
 

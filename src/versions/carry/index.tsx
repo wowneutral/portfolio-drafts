@@ -8,7 +8,7 @@ import { AWARDS, CHAPTERS, COURSES, DEBATE, DISLIKES, FAVOURITES, GITHUB, HONORS
 import { useVersion } from '@/lib/version';
 import { useGitHub, ago } from '@/lib/github';
 import { useNotes, formatDate } from '@/lib/notes';
-import { coarse } from '@/lib/utils';
+import { coarse, still } from '@/lib/utils';
 import { setUpHoverCards } from './hoverCards';
 import { entry } from './entry';
 import './base.css';
@@ -129,6 +129,39 @@ const NOTE_MARKS: Mark[] = [
   ['Skeptical', `${team.role}.`, team.line],
   ['MITEZ', chapter('mitez')],
 ];
+// The authored opening: once, on arrival, the last marked word of the first paragraph opens by itself and falls
+// back, so the page shows what it does before anyone points. It goes through the base's own pointer listeners
+// (nothing in hoverCards.ts changes), never takes focus, and stands down at the first move, scroll, key or touch.
+function openOnce(signal: AbortSignal) {
+  if (still || window.scrollY > 8 || window.location.hash) return;
+  const terms = document.querySelectorAll<HTMLElement>('.opening__first .term');
+  const term = terms[terms.length - 1];
+  const card = term && document.getElementById(term.getAttribute('aria-describedby') ?? '');
+  if (!term || !card) return;
+  const acts = ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
+  const fire = (type: 'pointerover' | 'pointerout') => {
+    const r = term.getBoundingClientRect();
+    term.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'mouse', clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, relatedTarget: type === 'pointerout' ? document.body : null }));
+  };
+  const own = new AbortController();
+  signal.addEventListener('abort', () => own.abort(), { once: true });
+  let shown = false;
+  let timer = 0;
+  const done = () => {
+    window.clearTimeout(timer);
+    own.abort();
+    // the visitor's own pointer is on the word or its entry: it is theirs now
+    if (shown && !signal.aborted && !term.matches(':hover') && !card.matches(':hover')) fire('pointerout');
+  };
+  acts.forEach((type) => window.addEventListener(type, done, { passive: true, signal: own.signal }));
+  timer = window.setTimeout(() => {
+    if (signal.aborted || window.scrollY > 8 || document.hidden) return done();
+    shown = true;
+    fire('pointerover');
+    timer = window.setTimeout(done, 2400);
+  }, 900);
+}
+
 const record = HONORS.map((h) => `${h.what}, ${h.detail}.`).join(' ');
 
 export default function Carry() {
@@ -143,7 +176,9 @@ export default function Carry() {
   useEffect(() => {
     const off = new AbortController();
     document.fonts.ready.then(() => {
-      if (!off.signal.aborted) setUpHoverCards({ looks, signal: off.signal });
+      if (off.signal.aborted) return;
+      setUpHoverCards({ looks, signal: off.signal });
+      openOnce(off.signal);
     });
     return () => off.abort();
   }, []);
@@ -400,7 +435,6 @@ export default function Carry() {
 
         <section className="variation closing" id="contact" data-variation={LOOK} aria-labelledby="contact-h">
           <h2 className="variation__title" id="contact-h">Contact</h2>
-          <Passage id="contact-a" className="is-display" text={PERSON.line} marks={CONTACT} label={<p className="label">{PERSON.name}</p>} />
           <div className="reach">
             {LINKS.map((l) => (
               <p key={l.label}>
@@ -409,6 +443,7 @@ export default function Carry() {
               </p>
             ))}
           </div>
+          <Passage id="contact-a" className="is-display" text={PERSON.line} marks={CONTACT} label={<p className="label">{PERSON.name}</p>} />
         </section>
       </main>
 
