@@ -1,0 +1,231 @@
+/* Draft 121: the herm. From draft 63's stylesheet (The bust, after pmndrs "the-three-graces", MIT): a black room, warm white type, one red tag. */
+html[data-v="herm"] { background: #0b0b0b; scrollbar-color: #3b3934 #0b0b0b; }
+
+.v-herm {
+  /* Palette */
+  --bg: #0b0b0b; --ink: #ece7dc; --soft: #a8a396; --line: rgba(236, 231, 220, 0.16); --accent: #b3271a; --on-accent: #fff;
+  --panel: #ece7dc; --panel-ink: #0b0b0b; --panel-soft: #4b4840;
+  /* Type */
+  --serif: 'Bodoni Moda Variable', 'Bodoni Moda', Didot, serif;
+  --sans: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --name: 520 clamp(4rem, 8vw, 8.2rem)/0.86 var(--serif); --name-case: uppercase;
+  --title: 500 clamp(2.5rem, 3.5vw, 3.5rem)/1 var(--serif);
+  /* Staging: the room's share of the screen (a band on phones), the gutters, the air between walls */
+  --room: 44vw; --band: 42svh; --gut: clamp(24px, 4.4vw, 76px); --air: clamp(120px, 19vh, 210px); --hang: 22px;
+  position: relative; color: var(--ink); background: var(--bg);
+  font: 440 1.125rem/1.58 var(--sans); font-synthesis: none; overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.v-herm ::selection { background: var(--ink); color: var(--bg); }
+.v-herm :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.v-herm .wall:focus-visible { outline: none; } /* a wall focused by its section link is a landing place, not a control */
+.v-herm h1, .v-herm h2, .v-herm h3, .v-herm h4, .v-herm p, .v-herm figure, .v-herm blockquote { margin: 0; }
+.v-herm ul, .v-herm ol { list-style: none; margin: 0; padding: 0; }
+.v-herm img { display: block; max-width: 100%; height: auto; }
+.v-herm a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: rgba(236, 231, 220, 0.45); transition: text-decoration-color 0.2s, color 0.2s; }
+.v-herm a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+.v-herm .soft { color: var(--soft); }
+.v-herm .body { max-width: 34em; }
+.v-herm .cap { font: 650 0.94rem/1.35 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.v-herm .go { font: 600 1.06rem/1.4 var(--sans); display: inline-block; padding: 10px 0; overflow-wrap: anywhere; }
+.v-herm .go::after { content: ' \2192'; }
+.v-herm .tname { font: 500 clamp(1.9rem, 2.5vw, 2.5rem)/1.05 var(--serif); font-optical-sizing: auto; }
+
+/* The room: Plato's side of the page. Copy never crosses into it. */
+.v-herm .room { position: fixed; top: 0; right: 0; bottom: 0; width: var(--room); z-index: 1; overflow: hidden; contain: paint; background: var(--bg); opacity: 0; transition: opacity 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.v-herm.is-lit .room, .v-herm.is-flat .room { opacity: 1; }
+/* The room's left edge is feathered into the wall, so the pool of light never ends in a hard line beside the copy. */
+.v-herm .live, .v-herm .still { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
+.v-herm .room canvas { display: block; touch-action: pan-y; }
+.v-herm .still img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+/* The one museum tag: his own line about Plato, real type on a solid red field. */
+.v-herm .tag { width: max-content; max-width: 186px; padding: 7px 12px 9px; background: var(--accent); color: var(--on-accent); font: 600 0.94rem/1.3 var(--sans); letter-spacing: 0.015em; }
+.v-herm .room-tag { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; will-change: transform; }
+.v-herm.is-flat .room-tag { left: calc(50% + 3.3vh); top: 63%; }
+.v-herm .flow-tag { display: none; }
+
+/* The column: everything Armaan has done, hung on solid black. */
+.v-herm .col { position: relative; z-index: 2; width: calc(100% - var(--room)); padding: 0 calc(var(--gut) * 0.6) 0 var(--gut); background: var(--bg); }
+.v-herm .wall { padding: var(--air) 0 clamp(30px, 5vh, 60px); display: grid; gap: 24px; align-content: start; max-width: 900px; }
+.v-herm .h { font: var(--title); font-optical-sizing: auto; letter-spacing: -0.01em; margin-bottom: 18px; }
+
+/* First screen */
+.v-herm .hero { min-height: 100svh; padding-top: 0; padding-bottom: clamp(96px, 12vh, 120px); align-content: end; gap: 28px; }
+.v-herm .name { font: var(--name); font-optical-sizing: auto; letter-spacing: -0.025em; text-transform: var(--name-case); margin-bottom: 0.16em; }
+.v-herm .line { font: 500 clamp(1.2rem, 1.45vw, 1.45rem)/1.4 var(--sans); max-width: 25em; text-wrap: balance; }
+.v-herm .index ul { display: flex; flex-wrap: wrap; gap: 0 24px; border-top: 1px solid var(--line); padding-top: 12px; }
+.v-herm .index a { display: inline-block; padding: 11px 0; font: 560 1rem/1.2 var(--sans); text-decoration-color: transparent; }
+.v-herm .index a:hover, .v-herm .index a:focus-visible { text-decoration-color: var(--ink); }
+
+/* About: the introduction wall text */
+.v-herm .intro { font: 440 clamp(1.5rem, 2.05vw, 2rem)/1.3 var(--serif); font-optical-sizing: auto; max-width: 24em; text-wrap: pretty; }
+.v-herm .aside-row { display: grid; grid-template-columns: 7fr 5fr; gap: 34px; margin-top: 14px; }
+
+/* Debate: two tall title panels, one per championship */
+.v-herm .panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--hang); }
+.v-herm .panel { container-type: inline-size; aspect-ratio: 4 / 5; display: grid; align-content: space-between; padding: 22px 24px 26px; background: var(--panel); color: var(--panel-ink); }
+.v-herm .champ { font: 500 clamp(1.8rem, 20cqi, 6rem)/0.95 var(--serif); font-optical-sizing: auto; letter-spacing: -0.03em; }
+.v-herm .panel-foot { display: grid; gap: 4px; }
+.v-herm .event { font: 660 clamp(1.15rem, 6.6cqi, 1.5rem)/1.2 var(--sans); }
+.v-herm .where { font: italic 500 clamp(1.25rem, 7cqi, 1.6rem)/1.2 var(--serif); color: var(--panel-soft); }
+.v-herm .team { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 34px; margin-top: 44px; }
+.v-herm .team-head, .v-herm .team-text { display: grid; gap: 10px; align-content: start; }
+.v-herm .next { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 34px; margin-top: 30px; align-items: baseline; }
+.v-herm .next ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+.v-herm .next li { display: grid; gap: 2px; }
+.v-herm .nw { font: 500 1.6rem/1.15 var(--serif); }
+
+/* Research: the set piece. One long wall text while the light rakes the inscription. */
+.v-herm .research { gap: 30px; }
+.v-herm .ptitle { font: 500 clamp(2.3rem, 3.6vw, 3.8rem)/1.04 var(--serif); font-optical-sizing: auto; letter-spacing: -0.018em; text-wrap: balance; }
+.v-herm .epi { display: grid; gap: 8px; padding-left: 16%; }
+.v-herm .epi p { font: italic 460 clamp(1.4rem, 1.85vw, 1.75rem)/1.3 var(--serif); }
+.v-herm .epi footer { font: 560 0.98rem/1.3 var(--sans); color: var(--soft); }
+.v-herm .walltext { display: grid; grid-template-columns: 4fr 8fr; gap: 34px; margin-top: 16px; }
+.v-herm .data { display: grid; gap: 4px; align-content: start; font: 500 1rem/1.45 var(--sans); color: var(--soft); overflow-wrap: anywhere; }
+.v-herm .keys { margin-top: 16px; display: grid; gap: 2px; color: var(--ink); }
+.v-herm .abstract { font: 440 clamp(1.4rem, 1.8vw, 1.72rem)/1.36 var(--serif); font-optical-sizing: auto; text-wrap: pretty; }
+.v-herm .ladders { display: grid; gap: 16px; margin-top: 22px; }
+.v-herm .ladders ol { display: grid; gap: 18px; }
+.v-herm .ladders li { display: grid; gap: 2px; }
+.v-herm .ladders li:nth-child(2) { margin-left: 16%; }
+.v-herm .ladders li:nth-child(3) { margin-left: 32%; }
+.v-herm .who { font: 500 clamp(1.6rem, 2.1vw, 2rem)/1.15 var(--serif); }
+.v-herm .plinks { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 8px; }
+.v-herm .plinks a { display: inline-block; padding: 8px 0; font: 500 clamp(1.5rem, 1.9vw, 1.9rem)/1.2 var(--serif); }
+.v-herm .wess { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 34px; margin-top: 56px; }
+.v-herm .wess > div { display: grid; gap: 10px; align-content: start; }
+
+/* Work: a salon hang. One large print, seven around it at three sizes. */
+.v-herm .hang { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--hang); row-gap: clamp(60px, 9vh, 104px); align-items: start; }
+.v-herm .hang li:nth-child(1) { grid-column: 1 / span 7; }
+.v-herm .hang li:nth-child(2) { grid-column: 8 / span 5; margin-top: clamp(70px, 11vh, 130px); }
+.v-herm .hang li:nth-child(3) { grid-column: 1 / -1; }
+.v-herm .hang li:nth-child(4) { grid-column: 1 / span 4; }
+.v-herm .hang li:nth-child(5) { grid-column: 5 / span 4; margin-top: 64px; }
+.v-herm .hang li:nth-child(6) { grid-column: 9 / span 4; margin-top: 22px; }
+.v-herm .hang li:nth-child(7) { grid-column: 1 / span 5; margin-top: 76px; }
+.v-herm .hang li:nth-child(8) { grid-column: 6 / span 7; }
+.v-herm .hang figure { display: grid; gap: 16px; }
+.v-herm .print { display: block; background: #1a1a1b; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.v-herm .print img { width: 100%; }
+.v-herm a.print:hover { transform: translateY(-4px); }
+.v-herm .hang figcaption { display: grid; gap: 10px; }
+.v-herm .label-head, .v-herm .label-text { display: grid; gap: 6px; align-content: start; }
+.v-herm .wname { font: 500 clamp(1.6rem, 2.1vw, 2.1rem)/1.05 var(--serif); }
+.v-herm .hang .body, .v-herm .stack { font-size: 1.0625rem; line-height: 1.5; }
+.v-herm .hang li:nth-child(3) figcaption { grid-template-columns: 5fr 7fr; gap: 12px 34px; }
+.v-herm .hang li:nth-child(3) .wname { font-size: clamp(2.4rem, 3.4vw, 3.4rem); }
+.v-herm .hang li:nth-child(3) .body { font-size: 1.125rem; }
+
+/* Today: the gallery's daily notice, alone on a wide wall */
+.v-herm .today { min-height: 86svh; align-content: center; padding-top: var(--air); }
+.v-herm .notice { display: grid; gap: 20px; }
+.v-herm .note-date { font: 600 1.06rem/1.3 var(--sans); letter-spacing: 0.02em; }
+.v-herm .note-body { font: 440 clamp(1.8rem, 2.7vw, 2.8rem)/1.2 var(--serif); font-optical-sizing: auto; letter-spacing: -0.008em; max-width: 21em; text-wrap: pretty; }
+.v-herm .earlier { display: grid; gap: 12px; margin-top: 54px; }
+.v-herm .earlier ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px 34px; align-items: start; }
+.v-herm .earlier summary { cursor: pointer; padding: 11px 0; font: 600 1.06rem/1.3 var(--sans); list-style: none; display: flex; gap: 14px; align-items: baseline; }
+.v-herm .earlier summary::-webkit-details-marker { display: none; }
+.v-herm .earlier summary::after { content: 'Read'; font-weight: 500; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.v-herm .earlier details[open] summary::after { content: 'Close'; }
+.v-herm .earlier summary:hover::after { color: var(--ink); }
+.v-herm .earlier details .body { padding: 2px 0 14px; }
+
+/* Live from GitHub: an acquisitions list with the repos as its headings */
+.v-herm .register { display: grid; gap: 38px; margin-top: 14px; }
+.v-herm .register > li { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 34px; align-items: baseline; }
+.v-herm .rname { font: italic 480 clamp(1.7rem, 2.3vw, 2.3rem)/1.1 var(--serif); overflow-wrap: anywhere; }
+.v-herm .rname a { text-decoration-color: transparent; }
+.v-herm .rname a:hover, .v-herm .rname a:focus-visible { text-decoration-color: var(--ink); }
+.v-herm .entry { display: grid; gap: 4px; }
+.v-herm .entry .soft { font-size: 1.0625rem; }
+.v-herm .commits { display: grid; gap: 6px; margin-top: 10px; font-size: 1.0625rem; line-height: 1.45; }
+.v-herm .commits a { display: inline-block; padding: 3px 0; }
+
+/* Now */
+.v-herm .nowline { font: 440 clamp(1.7rem, 2.5vw, 2.5rem)/1.22 var(--serif); font-optical-sizing: auto; max-width: 20em; text-wrap: pretty; }
+.v-herm .pair { display: grid; grid-template-columns: 7fr 5fr; gap: 34px; margin-top: 30px; }
+.v-herm .pair > div { display: grid; gap: 12px; align-content: start; }
+.v-herm .pair > div:nth-child(2) { margin-top: 70px; }
+.v-herm .shelves { display: grid; gap: 2px; font: italic 480 1.45rem/1.35 var(--serif); }
+
+/* Record: two prints hung beside the list */
+.v-herm .record-wall { display: grid; grid-template-columns: 5fr 7fr; gap: 34px clamp(34px, 4vw, 64px); align-items: start; }
+.v-herm .certs { display: grid; gap: 44px; }
+.v-herm .certs li:nth-child(2) { width: 76%; margin-left: auto; }
+.v-herm .certs a { display: grid; gap: 4px; text-decoration: none; }
+.v-herm .certs img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); margin-bottom: 10px; }
+.v-herm .certs a:hover img { transform: translateY(-4px); }
+.v-herm .cert-name { font: 500 1.4rem/1.15 var(--serif); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: rgba(236, 231, 220, 0.45); }
+.v-herm .certs a:hover .cert-name { text-decoration-color: var(--ink); }
+.v-herm .certs .soft { font-size: 1.0625rem; }
+.v-herm .honors { display: grid; gap: 20px; }
+.v-herm .honors li { display: grid; gap: 1px; }
+.v-herm .what { font: 500 clamp(1.3rem, 1.6vw, 1.55rem)/1.2 var(--serif); }
+.v-herm .honors li:nth-child(-n + 2) .what { font-size: clamp(1.7rem, 2.3vw, 2.3rem); line-height: 1.08; }
+.v-herm .honors .soft { font-size: 1.0625rem; }
+
+/* Off the record */
+.v-herm .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 34px; }
+.v-herm .lists > div { display: grid; gap: 10px; align-content: start; }
+.v-herm .lists li { padding: 3px 0; font-size: 1.0625rem; line-height: 1.45; }
+
+/* Contact: the end. He faces the wall; only the back of the marble and the tag are left. */
+.v-herm .contact { min-height: 100svh; align-content: center; padding-top: var(--air); padding-bottom: var(--air); }
+.v-herm .links { display: grid; gap: 14px; }
+.v-herm .links li { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; align-items: baseline; }
+.v-herm .links a, .v-herm .links .plain { font: 500 clamp(1.35rem, 1.9vw, 1.9rem)/1.2 var(--serif); overflow-wrap: anywhere; padding: 4px 0; }
+.v-herm .close { margin-top: 48px; font: 500 clamp(2.5rem, 4.3vw, 4.6rem)/1 var(--serif); font-optical-sizing: auto; letter-spacing: -0.02em; }
+.v-herm .foot { display: grid; gap: 8px; max-width: 900px; padding: 40px 0 130px; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.5; }
+
+/* Tablets and narrow two-pane screens: the three small prints become two rows so their labels keep a readable measure. */
+@media (min-width: 601px) and (max-width: 1360px) {
+  .v-herm .hang li:nth-child(4) { grid-column: 1 / span 6; }
+  .v-herm .hang li:nth-child(5) { grid-column: 7 / span 6; }
+  .v-herm .hang li:nth-child(6) { grid-column: 1 / span 5; margin-top: 0; }
+  .v-herm .hang li:nth-child(7) { grid-column: 6 / span 7; }
+  .v-herm .hang li:nth-child(8) { grid-column: 3 / span 10; }
+}
+
+/* Band layout (tablets and phones): the room becomes a band at the top framed on the herm, the tag hangs under it, the walls run below in one column. */
+@media (max-width: 1000px) {
+  .v-herm { --gut: 20px; --air: 88px; --hang: 14px; font-size: 1.0625rem; }
+  .v-herm .room { left: 0; width: 100%; bottom: auto; height: var(--band); z-index: 3; border-bottom: 1px solid var(--line); }
+  .v-herm .room-tag { display: none; }
+  .v-herm .live, .v-herm .still { -webkit-mask-image: none; mask-image: none; }
+  .v-herm .still img { left: 0; width: 100%; object-fit: cover; object-position: 50% 30%; transform: none; }
+  .v-herm .flow-tag { display: block; justify-self: start; }
+  .v-herm .col { width: 100%; padding: var(--band) var(--gut) 0; }
+  .v-herm .wall { scroll-margin-top: calc(var(--band) - 48px); }
+  .v-herm .hero { min-height: calc(100svh - var(--band)); padding-bottom: 76px; align-content: start; gap: 22px; }
+  .v-herm .name { font-size: clamp(3.3rem, 17vw, 5rem); margin-top: 6px; }
+  .v-herm .epi { padding-left: 8%; }
+  .v-herm .ladders li:nth-child(2) { margin-left: 8%; }
+  .v-herm .ladders li:nth-child(3) { margin-left: 16%; }
+  .v-herm .today { min-height: 0; }
+  .v-herm .contact { min-height: calc(100svh - var(--band)); padding-bottom: 60px; }
+}
+
+/* Phones: every wall in one column; the title panels stack and turn wide. */
+@media (max-width: 600px) {
+  .v-herm .aside-row, .v-herm .team, .v-herm .next, .v-herm .walltext, .v-herm .wess, .v-herm .pair, .v-herm .lists, .v-herm .register > li { grid-template-columns: 1fr; }
+  .v-herm .panels { grid-template-columns: 1fr; }
+  .v-herm .panel { aspect-ratio: 16 / 11; padding: 16px 18px 18px; }
+  .v-herm .champ { font-size: clamp(2.6rem, 22cqi, 6rem); }
+  /* The salon hang becomes one column of alternating widths, left then right. */
+  .v-herm .hang { row-gap: 64px; }
+  .v-herm .hang li:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .v-herm .hang li:nth-child(2n) { width: 82%; }
+  .v-herm .hang li:nth-child(4n + 2) { margin-left: auto; }
+  .v-herm .hang li:nth-child(3) figcaption { grid-template-columns: 1fr; }
+  .v-herm .pair > div:nth-child(2) { margin-top: 0; }
+  .v-herm .record-wall { grid-template-columns: 1fr; }
+  .v-herm .certs { grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .v-herm .certs li:nth-child(2) { width: 100%; margin-top: 46px; }
+  .v-herm .links li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-herm .room, .v-herm .print, .v-herm .certs img, .v-herm a { transition: none; }
+}
