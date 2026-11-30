@@ -21,15 +21,16 @@ const SCENE = {
   ground: '#e9e2d4', // the stage ground; null keeps the Look's own sky and ground
   font: 'anton.woff', // in public/throw/, read with opentype.js
   env: 'spruit_sunrise_2k.hdr.jpg',
-  camera: [-1.735, -0.372, 4.237] as [number, number, number], // the base's own three-quarter view
+  camera: [-1.15, -0.372, 4.432] as [number, number, number], // the base's view from the same distance, turned a little more to the front so condensed letters do not cover each other
   rest: [-0.5, 0.12, 1.2] as [number, number, number], // where the light waits with no pointer on the stage: x, y in word units, z in front
-  restBand: [-0.1, 0.26, 1] as [number, number, number], // while the stage is a band it waits out of sight under its lower edge: x in word widths, scene units below the edge, z in front
+  restBand: [-0.1, 0.5, 1.6] as [number, number, number], // while the stage is a band it waits out of sight under its lower edge: x in word widths, scene units below the edge, z in front
   fill: [0.7, 0.66] as [number, number], // share of the stage width and of its visible height a word may take
-  open: 0.76, // the same share of the height on the first screen, before the stage becomes a band
+  open: 0.8, // the same share of the height on the first screen, before the stage becomes a band
   maxScale: 2.4,
-  // The base's own sliders, set for a paper ground: nothing glows, the corners stay clean, the
-  // letters stay one clay and the pointer light stays small and local.
-  stage: { bloom: 0, vignette: 0, hueSpread: 0.035, cursorLightIntensity: 2.2, cursorLightRange: 3.2 },
+  // The base's own sliders, set for a paper ground and a condensed face: nothing glows, no colour
+  // fringe on the paper, the corners stay clean, the letters stay one clay and a little shallower
+  // so each one reads. The pointer light keeps the Look's own reach.
+  stage: { bloom: 0, vignette: 0, chromatic: 0.6, hueSpread: 0.035, depth: 0.45, cursorLightIntensity: 3 },
 };
 const BASE = import.meta.env.BASE_URL;
 // Pixel heights of the 1200 wide screenshots in public/work, so the spread never jumps as they load.

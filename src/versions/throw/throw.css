@@ -18,7 +18,7 @@ html[data-v="throw"] { background: #e9e2d4; scroll-padding-top: 40vh; }
   --rule: rgba(23, 20, 17, 0.2);
   --display: 'Anton Throw', 'Anton', 'Arial Narrow', sans-serif;
   --text: 'Hanken Grotesk Variable', system-ui, sans-serif;
-  --stage-vh: 66; /* height of the stage on the first screen, in vh */
+  --stage-vh: 69; /* height of the stage on the first screen, in vh */
   --band-vh: 36; /* what stays pinned once you scroll */
   --gutter: clamp(20px, 4.4vw, 72px);
   --gap: clamp(16px, 2.2vw, 36px);
@@ -166,9 +166,9 @@ html[data-v="throw"] { background: #e9e2d4; scroll-padding-top: 40vh; }
 .v-throw .paper-title { font: 400 clamp(2rem, 3.5vw, 3.4rem)/1.04 var(--display); text-transform: uppercase; text-wrap: balance; }
 .v-throw .paper-abstract { margin-top: 1.4rem; font-size: 1.25rem; max-width: 34em; }
 .v-throw .paper-side { grid-column: 9 / -1; margin-top: clamp(64px, 11vh, 130px); align-self: end; }
-.v-throw .paper-links a { display: flex; justify-content: space-between; align-items: baseline; font: 400 clamp(2rem, 3.2vw, 3rem)/1 var(--display); text-transform: uppercase; text-decoration: none; padding: 0.22em 0; transition: color 0.15s, padding 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.v-throw .paper-links a { display: flex; justify-content: space-between; align-items: baseline; font: 400 clamp(2rem, 3.2vw, 3rem)/1 var(--display); text-transform: uppercase; text-decoration: none; padding: 0.22em 0; transition: color 0.15s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .v-throw .paper-links a::after { content: '\2197'; font-family: var(--text); font-size: 0.6em; }
-.v-throw .paper-links a:hover { color: var(--clay); padding-left: 0.18em; }
+.v-throw .paper-links a:hover { color: var(--clay); transform: translateX(0.18em); }
 .v-throw .paper-keys { margin-top: 1.2rem; color: var(--soft); }
 .v-throw .trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(72px, 12vh, 140px); }
 .v-throw .trio > div:nth-child(1) { grid-column: 1 / span 4; }
@@ -212,8 +212,8 @@ html[data-v="throw"] { background: #e9e2d4; scroll-padding-top: 40vh; }
 .v-throw .note-date { font: 400 1.75rem/1 var(--display); text-transform: uppercase; color: var(--clay); margin-bottom: 1rem; }
 .v-throw .note .lead { font-size: clamp(1.7rem, 3.1vw, 3rem); line-height: 1.14; letter-spacing: -0.02em; }
 .v-throw .note-more { margin-top: 1.2rem; font-size: 1.25rem; max-width: 34em; }
-.v-throw .today-side { grid-column: 10 / -1; align-self: end; display: grid; gap: 1.2rem; }
-.v-throw .status { color: var(--soft); }
+.v-throw .today-side { grid-column: 9 / -1; align-self: end; display: grid; gap: 1.2rem; }
+.v-throw .status { font-size: 1.25rem; line-height: 1.4; text-wrap: pretty; }
 .v-throw .earlier summary { cursor: pointer; font-weight: 600; padding: 0.7em 0; list-style: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .v-throw .earlier summary::-webkit-details-marker { display: none; }
 .v-throw .earlier summary::after { content: ' +'; }
@@ -222,13 +222,20 @@ html[data-v="throw"] { background: #e9e2d4; scroll-padding-top: 40vh; }
 .v-throw .earlier ol { display: grid; gap: 1.3rem; padding-top: 0.6rem; }
 .v-throw .earlier time { display: block; font: 400 1.5rem/1.1 var(--display); text-transform: uppercase; margin-bottom: 0.3rem; }
 
-/* Off the record: four columns, each starting lower than the last */
+/* Off the record: likes and dislikes said out loud in the display face, dislikes in clay and set
+   lower; favourites and courses as an offset pair of reading columns under them */
 .v-throw .off .major { grid-column: 1 / -1; margin-bottom: clamp(32px, 6vh, 64px); }
 .v-throw .off-col { grid-column: span 3; }
-.v-throw .off-col:nth-of-type(2) { margin-top: clamp(24px, 5vh, 60px); }
-.v-throw .off-col:nth-of-type(3) { margin-top: clamp(48px, 10vh, 120px); }
-.v-throw .off-col:nth-of-type(4) { margin-top: clamp(72px, 15vh, 180px); }
 .v-throw .off-col li + li { margin-top: 0.55rem; }
+.v-throw .off-col:nth-of-type(-n + 2) li { font: 400 clamp(1.75rem, 2.9vw, 2.8rem)/1.04 var(--display); text-transform: uppercase; text-wrap: balance; }
+.v-throw .off-col:nth-of-type(-n + 2) li + li { margin-top: 0.42em; }
+.v-throw .off-col:nth-of-type(2) li { color: var(--clay); }
+@media (min-width: 821px) {
+  .v-throw .off-col:nth-of-type(1) { grid-column: 1 / span 6; }
+  .v-throw .off-col:nth-of-type(2) { grid-column: 8 / span 5; margin-top: clamp(56px, 12vh, 140px); }
+  .v-throw .off-col:nth-of-type(3) { grid-column: 3 / span 4; margin-top: clamp(56px, 10vh, 120px); }
+  .v-throw .off-col:nth-of-type(4) { grid-column: 8 / span 4; margin-top: clamp(96px, 17vh, 200px); }
+}
 
 /* The ending: a stretch of bare paper that the stage grows back into (--grow, set from the
    free height by index.tsx), the name standing still in it, Contact under it, then the colophon. */
@@ -286,7 +293,8 @@ html[data-v="throw"] { background: #e9e2d4; scroll-padding-top: 40vh; }
   .v-throw .repo-name { font-size: 2.4rem; }
   .v-throw .commits { margin-top: 2.4rem; }
   .v-throw .today-side { margin-top: 2.4rem; }
-  .v-throw .off-col:nth-of-type(n) { margin-top: 0; margin-bottom: 2.2rem; }
+  .v-throw .off-col:nth-of-type(n) { margin-top: 0; margin-bottom: 2.6rem; }
+  .v-throw .off-col:nth-of-type(-n + 2) li { font-size: 1.75rem; }
   .v-throw .off-col:nth-of-type(even) { padding-left: 18%; }
   .v-throw .contact-in > * { grid-column: 1 / -1; }
   .v-throw .contact-head { margin-bottom: 1rem; }
