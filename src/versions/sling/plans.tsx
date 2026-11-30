@@ -11,11 +11,11 @@ export const STAGE = {
   minWide: 1000, // a desktop stage is never narrower than this many units
   phoneWide: 400, // a phone stage is exactly this wide
   under: 34, // strip under the ground line
-  desk: { anchor: { x: 160, up: 125 }, rock: 40 }, // slingshot.js: the anchor stands 125 above the ground, near the left edge
+  desk: { anchor: { x: 160, up: 125 }, rock: 46 }, // slingshot.js: the anchor stands 125 above the ground, near the left edge
   phone: { anchor: { x: 110 }, rock: 27 },
   // `edge` is the room left between a stack and the right wall: blocks need somewhere to fall.
   // On a phone the hero blocks stand upright, in the example's own proportions, with the word set up the side.
-  hero: { tall: 600, edge: 70, phoneEdge: 44, phoneUp: 125, brick: { w: 120, h: 50, pad: 13 }, phoneBrick: { w: 54, h: 140, pad: 9 }, ledge: { up: 160, h: 10 } },
+  hero: { tall: 600, edge: 70, phoneEdge: 44, phoneUp: 125, brick: { w: 132, h: 54, pad: 8 }, phoneBrick: { w: 54, h: 140, pad: 9 }, ledge: { up: 172, h: 10 } },
   towers: { tall: 540, edge: 44, phoneEdge: 12, phoneUp: 150, w: 300, phoneW: 232, gap: 30, pad: 14, max: 80, lead: 1.26 },
   wall: { tall: 540, edge: 260, phoneEdge: 40, phoneUp: 150, cols: 2, w: 140, phoneW: 100, bar: 28 },
   last: { tall: 420, edge: 0, phoneEdge: 0, phoneUp: 110, slab: { w: 72, h: 262 }, phoneSlab: { w: 54, h: 176 }, from: 330, phoneX: 185 },

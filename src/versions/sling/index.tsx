@@ -178,11 +178,14 @@ export default function SlingPage() {
             <ol className="sl-bond">
               {WORK.map((w) => (
                 <li key={w.slug}>
-                  <h3 className="sl-work-name">{w.name}</h3>
-                  <p className="sl-kind">{w.kind}</p>
-                  <p className="sl-work-line">{w.line}</p>
-                  <p className="sl-stack">{w.stack}</p>
-                  {w.href ? <Out href={w.href}>Open it</Out> : <p className="sl-nolink">No public link</p>}
+                  <img className="sl-work-img" src={import.meta.env.BASE_URL + w.img} alt={`Screenshot of ${w.name}`} width={1200} height={750} loading="lazy" decoding="async" />
+                  <div className="sl-work-text">
+                    <h3 className="sl-work-name">{w.name}</h3>
+                    <p className="sl-kind">{w.kind}</p>
+                    <p className="sl-work-line">{w.line}</p>
+                    <p className="sl-stack">{w.stack}</p>
+                    {w.href ? <Out href={w.href}>Open it</Out> : <p className="sl-nolink">No public link</p>}
+                  </div>
                 </li>
               ))}
             </ol>
