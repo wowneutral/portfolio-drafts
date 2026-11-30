@@ -1,0 +1,609 @@
+/* Draft 116, the lanyards. Started from draft 80's badge.css (React Bits Lanyard, MIT + Commons Clause):
+   the rack, the flat badges and the card with its punched slot are kept; the wall below is new.
+   A variation changes the variables in the first block. */
+html[data-v="lanyards"] { background: #d9d6cf; }
+
+.v-lanyards {
+  --wall: #d9d6cf;
+  --wall-2: #cfcbc2;
+  --card: #f6f4ef;
+  --ink: #141312;
+  --soft: #4c4943;
+  --accent: #c8321e;
+  --hole: var(--wall);
+  --rule: rgba(20, 19, 18, 0.16);
+  --display: 'Anton', 'Impact', sans-serif;
+  --body: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
+  --gut: clamp(16px, 4vw, 64px);
+  --page: 1320px;
+  --gap: clamp(88px, 11vw, 168px);
+  --r: 14px;
+  --tilt: 1deg;
+  --shadow: 0 1px 1px rgba(20, 19, 18, 0.06), 0 10px 26px -12px rgba(20, 19, 18, 0.28);
+  --shadow-up: 0 1px 1px rgba(20, 19, 18, 0.06), 0 24px 44px -18px rgba(20, 19, 18, 0.4);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+.v-lanyards ::selection { background: var(--ink); color: var(--card); }
+.v-lanyards :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.v-lanyards a { color: inherit; }
+.v-lanyards ul, .v-lanyards ol { list-style: none; margin: 0; padding: 0; }
+.v-lanyards p, .v-lanyards h1, .v-lanyards h2, .v-lanyards h3, .v-lanyards h4, .v-lanyards blockquote { margin: 0; }
+.v-lanyards img { display: block; max-width: 100%; height: auto; }
+
+.v-lanyards .ln {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  font-weight: 600;
+  transition: text-decoration-thickness 160ms ease, text-underline-offset 160ms ease;
+}
+.v-lanyards .ln:hover { text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+
+.v-lanyards .h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.14;
+  text-transform: uppercase;
+}
+.v-lanyards .cap {
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.v-lanyards .body { max-width: 64ch; }
+.v-lanyards .body + .body { margin-top: 0.9em; }
+
+/* The printed card: white stock, one punched slot. Kept from draft 80. */
+.v-lanyards .card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 64px clamp(22px, 3vw, 44px) 36px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 220ms var(--ease), transform 320ms var(--ease);
+}
+.v-lanyards .card::before,
+.v-lanyards .two-holes::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 64px;
+  height: 14px;
+  margin-left: -32px;
+  border-radius: 7px;
+  background: var(--hole);
+  box-shadow: inset 0 2px 3px rgba(20, 19, 18, 0.28);
+}
+/* A long sheet hangs by two round holes instead of one slot. */
+.v-lanyards .two-holes::before,
+.v-lanyards .two-holes::after { top: 26px; width: 18px; height: 18px; border-radius: 50%; margin-left: 0; }
+.v-lanyards .two-holes::before { left: 13%; }
+.v-lanyards .two-holes::after { left: auto; right: 13%; }
+/* A slip is the small size of the same stock. */
+.v-lanyards .slip { padding: 52px 26px 26px; border-radius: 12px; }
+.v-lanyards .slip::before { top: 18px; width: 48px; height: 12px; margin-left: -24px; }
+
+/* Section headings: printed on a punched tag that hangs crooked, then settles once on arrival. */
+.v-lanyards .tag {
+  position: relative;
+  display: inline-block;
+  justify-self: start;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 48px;
+  padding: 48px 26px 16px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform-origin: 50% 24px;
+  transform: rotate(-6deg);
+}
+.v-lanyards .tag::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 46px;
+  height: 12px;
+  margin-left: -23px;
+  border-radius: 6px;
+  background: var(--hole);
+  box-shadow: inset 0 2px 3px rgba(20, 19, 18, 0.28);
+}
+.v-lanyards .tag.is-hung { transform: none; animation: v-lanyards-settle 460ms cubic-bezier(0.3, 0.6, 0.3, 1) 1 both; }
+@keyframes v-lanyards-settle {
+  0% { transform: rotate(-6deg); }
+  36% { transform: rotate(3.4deg); }
+  64% { transform: rotate(-1.5deg); }
+  85% { transform: rotate(0.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ---------- Opening (draft 80's rack) ---------- */
+.v-lanyards .hero { padding: 0 var(--gut) 40px; }
+.v-lanyards .rack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: 'a b';
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  height: min(calc(100vh - 300px), 660px);
+  min-height: 400px;
+}
+.v-lanyards .rack .slot { position: relative; min-width: 0; height: 100%; }
+.v-lanyards .rack .hang { position: relative; height: 100%; min-width: 0; }
+.v-lanyards .slot-a { grid-area: a; }
+.v-lanyards .slot-b { grid-area: b; }
+.v-lanyards .lanyard { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.v-lanyards .lanyard-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.v-lanyards .hang-key {
+  position: absolute;
+  left: 50%;
+  aspect-ratio: 1.6 / 2.25;
+  transform: translateX(-50%);
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  padding: 0;
+}
+.v-lanyards .hang-key:focus-visible { outline: 3px solid var(--accent); outline-offset: 8px; border-radius: 18px; }
+
+.v-lanyards .hero-copy {
+  width: min(1120px, 100%);
+  margin: 4px auto 0;
+  display: grid;
+  grid-template-columns: auto minmax(260px, 1fr);
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: end;
+}
+.v-lanyards .name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 9.2vw, 8.2rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.v-lanyards .stop { color: var(--accent); }
+.v-lanyards .lede { font-size: 1.2rem; line-height: 1.45; font-weight: 500; max-width: 34ch; }
+.v-lanyards .hint { margin-top: 10px; color: var(--soft); font-weight: 600; }
+.v-lanyards .toc { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; }
+.v-lanyards .toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: rgba(20, 19, 18, 0.35);
+  transition: text-decoration-color 160ms ease;
+}
+.v-lanyards .toc a:hover { text-decoration-color: var(--accent); }
+
+/* Flat badges (no WebGL, reduced motion). Kept from draft 80. */
+.v-lanyards .rack-flat { height: auto; min-height: 0; gap: 28px; padding-top: 56px; }
+.v-lanyards .fb-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.v-lanyards .fb-card {
+  position: relative;
+  aspect-ratio: 1.6 / 2.25;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 1px 1px rgba(20, 19, 18, 0.06), 0 12px 28px -14px rgba(20, 19, 18, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16% 8% 0;
+  container-type: inline-size;
+}
+.v-lanyards .fb-card::before {
+  content: '';
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  width: 21%;
+  height: 3.2%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--hole);
+  box-shadow: inset 0 2px 3px rgba(20, 19, 18, 0.28);
+}
+.v-lanyards .fb-head { font-size: max(16px, 7cqw); font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); border-bottom: 3px solid var(--ink); padding-bottom: 4px; line-height: 1.2; }
+.v-lanyards .fb-name { font-family: var(--display); font-size: 25cqw; line-height: 0.96; margin-top: 6%; text-transform: uppercase; }
+.v-lanyards .fb-role { margin: auto -9% 0; background: var(--ink); color: var(--card); padding: 6% 9% 9%; }
+.v-lanyards .fb-role-word { font-family: var(--display); font-size: 17cqw; line-height: 1; text-transform: uppercase; }
+.v-lanyards .fb-role-sub { font-size: max(16px, 5.4cqw); font-weight: 500; line-height: 1.25; margin-top: 4px; }
+.v-lanyards .fb-back { aspect-ratio: auto; min-height: 100%; padding-bottom: 10%; }
+.v-lanyards .fb-line { margin-top: 6%; }
+.v-lanyards .fb-big { font-family: var(--display); font-size: 15cqw; line-height: 1; text-transform: uppercase; }
+.v-lanyards .fb-strong { font-weight: 650; font-size: max(16px, 5.6cqw); line-height: 1.25; }
+.v-lanyards .fb-text { color: var(--soft); font-size: max(16px, 5.2cqw); line-height: 1.3; }
+
+/* ---------- The wall ---------- */
+.v-lanyards .sec { padding: var(--gap) var(--gut) 0; width: min(var(--page), 100%); margin: 0 auto; box-sizing: border-box; }
+
+/* About: the tag at the left edge, one wide card, the aside as a slip hung lower */
+.v-lanyards .about { display: grid; grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 64px); align-items: start; }
+.v-lanyards .about-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 3.4vw, 52px); padding-top: 76px; padding-bottom: 48px; font-size: 1.2rem; line-height: 1.5; }
+.v-lanyards .about-card .body + .body { margin-top: 0; }
+.v-lanyards .about-aside { grid-column: 2; justify-self: end; width: min(100%, 560px); margin: 28px 6% 0 0; font-weight: 500; transform: rotate(calc(var(--tilt) * 1.3)); }
+
+/* Debate: the set piece. The rack again, larger, over one full width posting. */
+.v-lanyards .debate {
+  --hole: var(--wall-2);
+  margin-top: var(--gap);
+  padding: 0 var(--gut) clamp(64px, 8vw, 120px);
+  background: var(--wall-2);
+}
+.v-lanyards .rack-big {
+  width: min(var(--page), 100%);
+  height: min(84vh, 780px);
+  min-height: 600px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr) minmax(0, 1fr);
+  grid-template-areas: 'a m b';
+  gap: 0 clamp(8px, 2vw, 32px);
+}
+.v-lanyards .rack-big.rack-flat { height: auto; min-height: 0; padding-top: 72px; align-items: start; }
+.v-lanyards .deb-mid { grid-area: m; align-self: center; padding: 40px 0; }
+.v-lanyards .deb-mid .tag { font-size: clamp(2.3rem, 4.2vw, 3.9rem); margin-bottom: 36px; }
+.v-lanyards .deb-body { font-size: 1.22rem; line-height: 1.5; font-weight: 500; max-width: 34ch; }
+.v-lanyards .posting { width: min(var(--page), 100%); margin: 0 auto; box-sizing: border-box; padding: 88px clamp(22px, 3.6vw, 56px) 48px; }
+.v-lanyards .wins { display: grid; grid-template-columns: 1fr 1fr; }
+.v-lanyards .win { container-type: inline-size; padding-right: clamp(16px, 3vw, 48px); }
+.v-lanyards .win + .win { padding: 0 0 0 clamp(16px, 3vw, 48px); border-left: 2px solid var(--ink); }
+.v-lanyards .win-t { font-family: var(--display); font-size: clamp(3.4rem, 10vw, 9rem); line-height: 0.96; text-transform: uppercase; }
+@supports (font-size: 1cqw) { .v-lanyards .win-t { font-size: 25cqw; } }
+.v-lanyards .win-e { font-size: clamp(1.3rem, 2.3vw, 2rem); line-height: 1.2; font-weight: 700; margin-top: 20px; }
+.v-lanyards .win-w { font-size: 1.2rem; color: var(--soft); font-weight: 550; margin-top: 4px; }
+.v-lanyards .deb-row {
+  width: min(var(--page), 100%);
+  margin: 56px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 96px);
+  align-items: start;
+}
+/* The team card is printed like the coach badge: an ink block across the foot. */
+.v-lanyards .team { --pad: clamp(22px, 3vw, 44px); padding-bottom: 0; overflow: hidden; }
+.v-lanyards .team-name { font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, 7vw, 6rem); line-height: 1; text-transform: uppercase; margin-bottom: 18px; }
+.v-lanyards .team .body { font-size: 1.12rem; }
+.v-lanyards .team-foot { margin: 30px calc(var(--pad) * -1) 0; padding: 18px var(--pad) 20px; background: var(--ink); color: var(--card); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; }
+.v-lanyards .team-role { font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15; text-transform: uppercase; }
+.v-lanyards .team-ln { display: inline-flex; align-items: center; min-height: 44px; }
+.v-lanyards .upnext { margin-top: 72px; transform: rotate(calc(var(--tilt) * 1.4)); }
+.v-lanyards .upnext ul { margin-top: 14px; display: grid; gap: 18px; }
+.v-lanyards .upnext li { display: grid; gap: 2px; }
+.v-lanyards .next-w { font-family: var(--display); font-size: clamp(1.9rem, 3vw, 2.6rem); text-transform: uppercase; line-height: 1.08; }
+.v-lanyards .next-e { color: var(--soft); font-weight: 600; }
+
+/* Research: the paper is one long card on two holes; its links tear off at the foot */
+.v-lanyards .research { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 0 clamp(32px, 6vw, 96px); align-items: start; }
+.v-lanyards .res-side { display: grid; justify-items: start; }
+.v-lanyards .epi p { font-family: var(--display); font-size: clamp(1.7rem, 2.7vw, 2.5rem); line-height: 1.12; text-transform: uppercase; max-width: 17ch; }
+.v-lanyards .epi footer { margin-top: 14px; color: var(--soft); font-weight: 600; }
+.v-lanyards .wess { margin-top: 72px; max-width: 420px; transform: rotate(calc(var(--tilt) * -1.2)); }
+.v-lanyards .wess .h3 { margin: 6px 0 10px; }
+.v-lanyards .wess-body { font-size: 17px; line-height: 1.5; }
+.v-lanyards .paper {
+  --pad: clamp(24px, 4.4vw, 68px);
+  --tabs: 104px;
+  padding: 96px var(--pad) 0;
+  background: linear-gradient(var(--card), var(--card)) top / 100% calc(100% - var(--tabs)) no-repeat;
+}
+.v-lanyards .paper-title { font-family: var(--display); font-weight: 400; font-size: clamp(2.1rem, 3.8vw, 3.5rem); line-height: 1.04; text-transform: uppercase; margin: 14px 0 28px; text-wrap: balance; }
+.v-lanyards .paper-abs { font-size: clamp(1.2rem, 1.7vw, 1.42rem); line-height: 1.5; font-weight: 450; max-width: 40ch; }
+.v-lanyards .paper-cap { margin: 34px 0 8px; }
+.v-lanyards .keys { font-weight: 600; max-width: 52ch; }
+.v-lanyards .tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 14px calc(var(--pad) * -1) 0; border-top: 2px dashed rgba(20, 19, 18, 0.5); }
+.v-lanyards .tabs li + li { border-left: 2px dashed rgba(20, 19, 18, 0.5); }
+.v-lanyards .tabs a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--tabs);
+  padding: 0 8px;
+  background: var(--card);
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transition: transform 260ms var(--ease), color 160ms ease;
+}
+.v-lanyards .tabs li:first-child a { border-bottom-left-radius: var(--r); }
+.v-lanyards .tabs li:last-child a { border-bottom-right-radius: var(--r); }
+.v-lanyards .tabs a:hover, .v-lanyards .tabs a:focus-visible { transform: translateY(9px) rotate(-2.2deg); color: var(--accent); }
+.v-lanyards .tabs li:nth-child(even) a:hover, .v-lanyards .tabs li:nth-child(even) a:focus-visible { transform: translateY(9px) rotate(1.8deg); }
+
+/* Work: eight cards pinned at different heights along a rail that scrolls sideways */
+.v-lanyards .work { padding-top: var(--gap); }
+.v-lanyards .work-head { width: min(var(--page), 100%); margin: 0 auto; padding: 0 var(--gut); box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.v-lanyards .work-head .tag { margin-bottom: 20px; }
+.v-lanyards .rail-ctl { display: flex; align-items: center; gap: 22px; padding-bottom: 20px; }
+.v-lanyards .rail-key {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+.v-lanyards .rail-key:hover { text-decoration-thickness: 3px; }
+.v-lanyards .rail-key:disabled { color: var(--soft); text-decoration: none; cursor: default; }
+.v-lanyards .rail-at { font-family: var(--display); font-size: 1.5rem; line-height: 1; text-transform: uppercase; min-width: 5.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+.v-lanyards .rail {
+  --edge: max(var(--gut), calc((100vw - var(--page)) / 2 + var(--gut)));
+  display: flex;
+  align-items: flex-start;
+  gap: 44px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+  padding: 28px var(--edge) 60px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--wall-2);
+}
+.v-lanyards .rail:focus-visible { outline-offset: -6px; }
+.v-lanyards .pin { flex: none; width: clamp(300px, 27vw, 388px); box-sizing: border-box; padding: 56px 20px 22px; display: flex; flex-direction: column; scroll-snap-align: start; }
+.v-lanyards .pin img { border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; background: var(--wall-2); }
+.v-lanyards .pin-kind { margin-top: 18px; }
+.v-lanyards .pin-name { margin-top: 4px; }
+.v-lanyards .pin-line { margin-top: 8px; font-size: 17px; line-height: 1.5; }
+.v-lanyards .pin-stack { margin-top: 10px; font-size: 16px; color: var(--soft); font-weight: 600; }
+.v-lanyards .pin-link { margin-top: 6px; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; }
+.v-lanyards .pin-nolink { margin-top: 6px; min-height: 44px; display: flex; align-items: center; }
+.v-lanyards .pin-0 { transform: rotate(calc(var(--tilt) * -1.4)); margin-top: 8px; }
+.v-lanyards .pin-1 { transform: rotate(calc(var(--tilt) * 0.9)); margin-top: 64px; }
+.v-lanyards .pin-2 { transform: rotate(calc(var(--tilt) * -0.5)); margin-top: 22px; }
+.v-lanyards .pin-3 { transform: rotate(calc(var(--tilt) * 1.6)); margin-top: 84px; }
+.v-lanyards .pin-4 { transform: rotate(calc(var(--tilt) * 1)); margin-top: 12px; }
+.v-lanyards .pin-5 { transform: rotate(calc(var(--tilt) * -1.2)); margin-top: 72px; }
+.v-lanyards .pin-6 { transform: rotate(calc(var(--tilt) * 0.6)); margin-top: 30px; }
+.v-lanyards .pin-7 { transform: rotate(calc(var(--tilt) * -1.6)); margin-top: 90px; }
+.v-lanyards .pin:hover, .v-lanyards .pin:focus-within, .v-lanyards .cert:hover, .v-lanyards .cert:focus-within { transform: rotate(0deg) translateY(-4px); box-shadow: var(--shadow-up); }
+
+/* Today: the schedule card, the date huge, earlier notes stacked behind it */
+.v-lanyards .today-wall { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 clamp(24px, 4vw, 64px); align-items: start; }
+.v-lanyards .today-side { grid-column: 2; grid-row: 1; display: grid; justify-items: start; }
+.v-lanyards .today-side .tag { margin-bottom: 30px; }
+.v-lanyards .fan-key {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+.v-lanyards .fan-key:hover { text-decoration-thickness: 3px; }
+.v-lanyards .today-stack { grid-column: 1; grid-row: 1; position: relative; }
+.v-lanyards .under { position: absolute; inset: 0; background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); transition: transform 360ms var(--ease); }
+.v-lanyards .under-0 { transform: rotate(calc(var(--tilt) * 1.5)) translate(16px, 14px); }
+.v-lanyards .under-1 { transform: rotate(calc(var(--tilt) * -1.1)) translate(-12px, 24px); }
+.v-lanyards .today-stack.is-open .under { transform: none; }
+.v-lanyards .note-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 80px); align-items: start; padding: 96px clamp(24px, 4.4vw, 68px) 60px; }
+/* The numeral stands alone in its column, so nothing is set above or below it. */
+.v-lanyards .note-date { display: contents; font-family: var(--display); text-transform: uppercase; }
+.v-lanyards .note-day { grid-column: 1; grid-row: 1 / span 3; font-family: var(--display); font-size: clamp(8rem, 17vw, 15rem); line-height: 1; margin: -0.2em 0 -0.06em -0.03em; }
+.v-lanyards .note-wd, .v-lanyards .note-my { grid-column: 2; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.12; }
+.v-lanyards .note-my { color: var(--soft); }
+.v-lanyards .note-text { grid-column: 2; border-top: 6px solid var(--ink); padding-top: 22px; margin-top: 20px; }
+.v-lanyards .note-card.is-empty { grid-template-columns: 1fr; }
+.v-lanyards .is-empty .note-wd, .v-lanyards .is-empty .note-text { grid-column: 1; }
+.v-lanyards .note-body { font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.4; font-weight: 500; max-width: 28ch; }
+.v-lanyards .note-body + .note-body { margin-top: 0.8em; }
+.v-lanyards .note-wait { color: var(--soft); }
+.v-lanyards .fan { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; margin-top: 52px; padding-left: 5%; }
+.v-lanyards .fan[hidden] { display: none; }
+.v-lanyards .fan-card { width: min(100%, 360px); box-sizing: border-box; padding: 54px 24px 24px; transform: rotate(var(--fr)); animation: v-lanyards-fan 520ms var(--ease) both; }
+.v-lanyards .fan-0 { --fr: calc(var(--tilt) * -1.6); }
+.v-lanyards .fan-1 { --fr: calc(var(--tilt) * 1.2); margin-top: 28px; }
+.v-lanyards .fan-2 { --fr: calc(var(--tilt) * -0.6); }
+.v-lanyards .fan-3 { --fr: calc(var(--tilt) * 1.8); margin-top: 18px; }
+@keyframes v-lanyards-fan {
+  from { transform: translateY(-150px) rotate(calc(var(--fr) * -3)); }
+  to { transform: rotate(var(--fr)); }
+}
+.v-lanyards .fan-date { font-family: var(--display); font-size: 1.6rem; line-height: 1.1; text-transform: uppercase; margin-bottom: 10px; }
+.v-lanyards .fan-body { font-size: 17px; line-height: 1.5; }
+.v-lanyards .fan-body + .fan-body { margin-top: 0.7em; }
+
+/* Live from GitHub: a results sheet in columns */
+.v-lanyards .gh { display: grid; }
+.v-lanyards .sheet { padding: 88px clamp(22px, 3.6vw, 56px) 44px; }
+.v-lanyards .sheet-sub { font-size: 1.2rem; font-weight: 500; }
+.v-lanyards .sheet-cols { display: grid; gap: 0 clamp(28px, 4vw, 64px); margin-top: 30px; }
+.v-lanyards .has-commits .sheet-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.v-lanyards .sheet-cap { font-size: 0.82rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); border-bottom: 4px solid var(--ink); padding-bottom: 8px; }
+.v-lanyards .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; align-items: baseline; padding: 16px 0; border-bottom: 1.5px solid var(--rule); }
+.v-lanyards .row-main { grid-column: 1 / -1; font-weight: 650; overflow-wrap: anywhere; text-decoration: none; }
+.v-lanyards .row-main:hover { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+.v-lanyards .row-repo { grid-column: 1; font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.15; text-transform: uppercase; }
+.v-lanyards .row-meta { grid-column: 1; color: var(--soft); font-size: 17px; }
+.v-lanyards .row-lang { grid-column: 2; grid-row: 1; font-size: 0.82rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.v-lanyards .sheet:not(.has-commits) .repo-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 64px); }
+
+/* Now: the status straight on the wall, a reading card, the club as a small slip */
+.v-lanyards .now { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 clamp(28px, 6vw, 104px); align-items: start; }
+.v-lanyards .now .tag { grid-column: 1 / -1; }
+.v-lanyards .status { grid-column: 1 / -1; font-family: var(--display); font-size: clamp(2rem, 4.8vw, 4.4rem); line-height: 1.06; text-transform: uppercase; max-width: 24ch; margin-bottom: clamp(40px, 5vw, 72px); text-wrap: balance; }
+.v-lanyards .now-read { padding-top: 72px; }
+.v-lanyards .now-read .h3 { margin-bottom: 10px; }
+.v-lanyards .shelf { margin-top: 26px; display: grid; }
+.v-lanyards .shelf li { font-family: var(--display); font-size: clamp(1.8rem, 3.2vw, 2.9rem); line-height: 1.1; text-transform: uppercase; padding: 12px 0; border-top: 4px solid var(--ink); }
+.v-lanyards .now-club { margin-top: 96px; transform: rotate(calc(var(--tilt) * 1.3)); }
+.v-lanyards .now-club .h3 { margin-bottom: 10px; }
+
+/* Record: a posting, the two Champion lines larger and in the accent; two certificates beside it */
+.v-lanyards .record { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 clamp(28px, 5vw, 80px); align-items: start; }
+.v-lanyards .rec-post { display: grid; }
+.v-lanyards .honors { padding: 88px clamp(22px, 3.6vw, 56px) 32px; }
+.v-lanyards .champs { display: grid; gap: 22px; padding-bottom: 30px; border-bottom: 6px solid var(--ink); }
+.v-lanyards .champs li { display: grid; gap: 6px; }
+.v-lanyards .champ-what { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.04; text-transform: uppercase; text-wrap: balance; color: var(--accent); }
+.v-lanyards .champ-where { font-size: 1.2rem; font-weight: 650; }
+.v-lanyards .rest { columns: 2; column-gap: clamp(24px, 3vw, 48px); padding-top: 26px; }
+.v-lanyards .rest li { break-inside: avoid; display: grid; gap: 3px; padding-bottom: 24px; }
+.v-lanyards .rest-what { font-family: var(--display); font-size: clamp(1.25rem, 1.7vw, 1.5rem); line-height: 1.16; text-transform: uppercase; }
+.v-lanyards .rest-where { color: var(--soft); font-size: 17px; font-weight: 600; }
+.v-lanyards .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; margin-top: 150px; }
+.v-lanyards .cert { padding: 52px 14px 16px; }
+.v-lanyards .cert-0 { transform: rotate(calc(var(--tilt) * -1.2)); }
+.v-lanyards .cert-1 { transform: rotate(calc(var(--tilt) * 1.1)); margin-top: 76px; }
+.v-lanyards .cert-a { display: grid; gap: 4px; text-decoration: none; }
+.v-lanyards .cert-a img { border-radius: 4px; margin-bottom: 10px; width: 100%; }
+.v-lanyards .cert-site { font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; line-height: 1.1; }
+.v-lanyards .cert-note { color: var(--soft); font-size: 16px; font-weight: 600; }
+.v-lanyards .cert-a:hover .cert-site { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Off the record: four cards on one line, different widths and lengths; the dislikes printed in reverse */
+.v-lanyards .off-row { display: grid; grid-template-columns: 1.35fr 0.95fr 1.15fr 1.25fr; gap: clamp(16px, 2.2vw, 32px); align-items: start; }
+.v-lanyards .off-card { padding: 60px 22px 26px; }
+.v-lanyards .off-card .h3 { margin-bottom: 12px; }
+.v-lanyards .plain li { font-size: 17px; line-height: 1.42; }
+.v-lanyards .plain li + li { margin-top: 11px; }
+.v-lanyards .plain strong { display: block; font-weight: 650; }
+.v-lanyards .off-likes { transform: rotate(calc(var(--tilt) * -0.6)); }
+.v-lanyards .off-dis { background: var(--ink); color: var(--card); margin-top: 40px; transform: rotate(calc(var(--tilt) * 0.9)); }
+.v-lanyards .off-fav { margin-top: 12px; transform: rotate(calc(var(--tilt) * -0.4)); }
+.v-lanyards .off-courses { margin-top: 56px; transform: rotate(calc(var(--tilt) * 0.7)); }
+
+/* Contact, then the closing: both badges low and still, the coach turned to Up next */
+.v-lanyards .end { margin-top: var(--gap); padding: 0 var(--gut); }
+.v-lanyards .end-col { width: min(var(--page), 100%); margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 clamp(32px, 6vw, 96px); align-items: start; }
+.v-lanyards .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px clamp(24px, 4vw, 56px); }
+.v-lanyards .links li { display: grid; }
+.v-lanyards .big-ln { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.15; text-transform: uppercase; overflow-wrap: anywhere; min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+.v-lanyards a.big-ln { text-decoration-thickness: 2px; }
+.v-lanyards a.big-ln:hover { text-decoration-color: var(--accent); }
+.v-lanyards .end-rack { width: min(1000px, 100%); margin: clamp(32px, 5vw, 72px) auto 0; }
+.v-lanyards .rack-low { height: min(80vh, 740px); min-height: 520px; width: 100%; }
+.v-lanyards .rack-low.rack-flat { height: auto; min-height: 0; }
+
+.v-lanyards .foot { width: min(var(--page), 100%); margin: 0 auto; padding: 24px var(--gut) 104px; box-sizing: border-box; color: var(--soft); font-size: 16px; display: grid; gap: 4px; text-align: center; }
+
+/* ---------- Phone: badges in a 44vh band, copy below; the rail becomes an offset stack ---------- */
+@media (max-width: 820px) {
+  .v-lanyards { font-size: 17px; --gap: 84px; }
+  .v-lanyards .tag { font-size: clamp(2.4rem, 12vw, 3.4rem); margin-bottom: 40px; }
+  .v-lanyards .rack { height: 44vh; height: 44svh; min-height: 320px; }
+  .v-lanyards .rack-flat { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-areas: 'a' 'b'; gap: 24px; padding-top: 40px; }
+  .v-lanyards .rack-flat .slot { height: auto; }
+  .v-lanyards .hero-copy { grid-template-columns: 1fr; margin-top: 4px; gap: 16px; }
+  .v-lanyards .name { font-size: clamp(3.2rem, 17.4vw, 5rem); }
+
+  .v-lanyards .about { grid-template-columns: 1fr; }
+  .v-lanyards .about-card { grid-template-columns: 1fr; gap: 0.9em; font-size: 1rem; padding-bottom: 32px; }
+  .v-lanyards .about-aside { grid-column: 1; width: 90%; margin: 22px 0 0; }
+
+  .v-lanyards .rack-big { height: auto; min-height: 0; grid-template-columns: 1fr 1fr; grid-template-areas: 'a b' 'm m'; }
+  .v-lanyards .rack-big .slot { height: 44vh; height: 44svh; min-height: 320px; }
+  .v-lanyards .rack-big.rack-flat { grid-template-columns: 1fr; grid-template-areas: 'm' 'a' 'b'; padding-top: 56px; }
+  .v-lanyards .rack-big.rack-flat .slot { height: auto; min-height: 0; }
+  .v-lanyards .deb-mid { padding: 12px 0 40px; }
+  .v-lanyards .deb-mid .tag { font-size: clamp(2.2rem, 10.5vw, 3.2rem); }
+  .v-lanyards .deb-body { font-size: 1.1rem; }
+  .v-lanyards .posting { padding: 76px 22px 34px; }
+  .v-lanyards .wins { grid-template-columns: 1fr; }
+  .v-lanyards .win { padding: 0 0 26px; }
+  .v-lanyards .win + .win { padding: 26px 0 0; border-left: 0; border-top: 2px solid var(--ink); }
+  .v-lanyards .deb-row { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+  .v-lanyards .team .body { font-size: 1rem; }
+  .v-lanyards .upnext { margin-top: 0; width: 84%; box-sizing: border-box; justify-self: end; }
+
+  .v-lanyards .research { grid-template-columns: 1fr; }
+  .v-lanyards .res-side { display: contents; }
+  .v-lanyards .research .tag { order: 0; }
+  .v-lanyards .paper { order: 1; --tabs: 148px; padding-top: 80px; }
+  .v-lanyards .epi { order: 2; margin-top: 56px; }
+  .v-lanyards .wess { order: 3; margin-top: 48px; width: 88%; box-sizing: border-box; }
+  .v-lanyards .tabs { grid-template-columns: 1fr 1fr; }
+  .v-lanyards .tabs a { height: 74px; }
+  .v-lanyards .tabs li + li { border-left: 0; }
+  .v-lanyards .tabs li:nth-child(even) { border-left: 2px dashed rgba(20, 19, 18, 0.5); }
+  .v-lanyards .tabs li:nth-child(n + 3) { border-top: 2px dashed rgba(20, 19, 18, 0.5); box-sizing: border-box; }
+  .v-lanyards .tabs li:nth-child(n + 3) a { height: 72px; }
+  .v-lanyards .tabs li:first-child a { border-bottom-left-radius: 0; }
+  .v-lanyards .tabs li:nth-child(3) a { border-bottom-left-radius: var(--r); }
+
+  .v-lanyards .rail-ctl { display: none; }
+  .v-lanyards .rail { flex-direction: column; gap: 40px; overflow: visible; padding: 8px var(--gut) 0; scroll-snap-type: none; }
+  .v-lanyards .pin { width: 88%; margin-top: 0; }
+  .v-lanyards .pin:nth-child(even) { align-self: flex-end; }
+
+  .v-lanyards .today-wall { grid-template-columns: 1fr; }
+  .v-lanyards .today-side, .v-lanyards .today-stack { grid-column: 1; grid-row: auto; }
+  .v-lanyards .today-side .tag { margin-bottom: 20px; }
+  .v-lanyards .under-0 { transform: rotate(calc(var(--tilt) * 1.2)) translate(5px, 12px); }
+  .v-lanyards .under-1 { transform: rotate(calc(var(--tilt) * -1)) translate(-5px, 20px); }
+  .v-lanyards .fan-key { margin-bottom: 26px; }
+  .v-lanyards .note-card { gap: 0 18px; padding: 84px 22px 36px; }
+  .v-lanyards .note-day { grid-row: 1 / span 2; font-size: 9rem; margin-top: -0.2em; }
+  .v-lanyards .note-wd { align-self: end; font-size: 1.35rem; }
+  .v-lanyards .note-my { align-self: start; font-size: 1.35rem; }
+  .v-lanyards .note-text { grid-column: 1 / -1; margin-top: 48px; }
+  .v-lanyards .fan { padding-left: 0; margin-top: 44px; }
+  .v-lanyards .fan-card { width: 88%; }
+  .v-lanyards .fan-card:nth-child(even) { margin-left: 12%; }
+
+  .v-lanyards .sheet { padding: 76px 22px 30px; }
+  .v-lanyards .has-commits .sheet-cols, .v-lanyards .sheet:not(.has-commits) .repo-rows { grid-template-columns: 1fr; }
+  .v-lanyards .has-commits .sheet-col + .sheet-col { margin-top: 30px; }
+
+  .v-lanyards .now { grid-template-columns: 1fr; }
+  .v-lanyards .now-club { margin-top: 36px; width: 84%; box-sizing: border-box; justify-self: end; }
+
+  .v-lanyards .record { grid-template-columns: 1fr; }
+  .v-lanyards .honors { padding: 76px 22px 22px; }
+  .v-lanyards .rest { columns: 1; }
+  .v-lanyards .certs { margin-top: 44px; gap: 18px; }
+  .v-lanyards .cert-1 { margin-top: 44px; }
+
+  .v-lanyards .off-row { grid-template-columns: 1fr; gap: 30px; }
+  .v-lanyards .off-card { width: 88%; box-sizing: border-box; margin-top: 0; }
+  .v-lanyards .off-card:nth-child(even) { justify-self: end; }
+
+  .v-lanyards .end-col { grid-template-columns: 1fr; }
+  .v-lanyards .links { grid-template-columns: 1fr; gap: 6px; }
+  .v-lanyards .big-ln { font-size: clamp(1.3rem, 6.2vw, 1.8rem); }
+  .v-lanyards .rack-low { min-height: 380px; height: 56vh; height: 56svh; }
+  .v-lanyards .rack-low.rack-flat { height: auto; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-lanyards *, .v-lanyards *::before, .v-lanyards *::after { transition: none !important; animation: none !important; }
+  .v-lanyards .tag { transform: none; }
+}
