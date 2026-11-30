@@ -20,10 +20,10 @@ const SCENE = {
   strapA: '#141312', // competitor strap
   strapB: '#c8321e', // coach strap
   // size: card height as a share of its canvas; strap: how low it hangs (0 to 1)
-  hero: { size: 0.64, strap: 0.28 },
+  hero: { size: 0.69, strap: 0.25 },
   big: { size: 0.54, strap: 0.2 },
   low: { size: 0.5, strap: 0.72 },
-  phone: { size: 0.52, strap: 0.3 },
+  phone: { size: 0.58, strap: 0.42 },
   phoneLow: { size: 0.44, strap: 0.72 },
   flipDebate: 1200, // ms after the debate rack arrives before the competitor turns over
   flipEnd: 1500, // ms after the last rack arrives before the coach turns to Up next
