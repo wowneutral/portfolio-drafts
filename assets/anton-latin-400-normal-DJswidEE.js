@@ -1,0 +1,1 @@
+var e=new URL(`anton-latin-400-normal-Byf51wtH.woff2`,import.meta.url).href;export{e as t};
