@@ -1,0 +1,17 @@
+// After threejs-conf by Jaume Sanchez (github.com/spite/threejs-conf), MIT. Kept as written; only import paths changed.
+const shader = `precision highp float;
+
+in vec3 position;
+
+uniform mat4 modelViewMatrix;
+uniform mat4 projectionMatrix;
+
+out float vDepth;
+
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vDepth = -mv.z;
+  gl_Position = projectionMatrix * mv;
+}`;
+
+export { shader };
