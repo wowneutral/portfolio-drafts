@@ -26,6 +26,9 @@ const DEPTH = 0.46;        // how thick a letter is, in cap heights
 const BEVEL = 0.035;
 const TRACK = 0.015;       // extra space after each letter
 const GAP = 0.2;           // between things in a row, and between rows
+// The base looks at its things from the right and a little above (camera at 4, 1.5, 5.5). The letter plates keep part of that stance, so the type shows its thickness.
+const STANCE = { x: 0.09, y: -0.22 };
+const NEAR = 0.012;        // how far a turned row is moved back toward its far end, as a fraction of its width
 const REST = { x: 0.34, y: 0.2 };   // where the lamp hangs before anyone moves it, as fractions of the window
 const OPENING = 1.8;       // seconds for the lamp to come down from overhead
 const TURN = 0.011;        // radians a scan turns per pixel dragged
@@ -261,6 +264,8 @@ function Press({ root, commits }: { root: RefObject<HTMLDivElement | null>; comm
       const sc = Math.min((r.width * k) / s.w, (r.height * k) / s.h);
       s.group.scale.setScalar(sc);
       s.group.position.set(X(r.left + r.width / 2), Y(r.top + r.height / 2), 0);
+      // Turned, the near end of a row looks larger: move the row over so it still sits square in its place.
+      if (!s.plate.turn) { s.group.rotation.set(STANCE.x, STANCE.y, 0); s.group.position.x -= r.width * k * NEAR; }
       const dx = Math.max(r.left - L.x, 0, L.x - r.right), dy = Math.max(r.top - L.y, 0, L.y - r.bottom), d = Math.hypot(dx, dy);
       if (d < nearD) { nearD = d; near = s; }
       if (s.scan && s.plate.turn) {

@@ -159,7 +159,7 @@ html[data-v="riso"] { background: #dfe6ff; }
 .v-riso .r-record { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 0 clamp(32px, 6vw, 110px); align-items: start; }
 .v-riso .r-record h2 { grid-column: 1 / -1; }
 .v-riso .r-bill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.7rem clamp(24px, 3vw, 48px); }
-.v-riso .r-bill b { display: block; font-family: var(--display); font-weight: 750; font-size: 20px; line-height: 1.18; }
+.v-riso .r-bill b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.14; letter-spacing: -0.008em; }
 .v-riso .r-bill span { display: block; font-style: italic; font-size: 19px; }
 .v-riso .r-bill .r-top { grid-column: 1 / -1; }
 .v-riso .r-bill .r-top b { font-weight: 900; font-size: clamp(30px, 3.9vw, 60px); line-height: 0.96; letter-spacing: -0.022em; text-transform: uppercase; color: var(--ink); }
@@ -175,11 +175,13 @@ html[data-v="riso"] { background: #dfe6ff; }
 .v-riso .r-stats b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(34px, 3.6vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
 
 /* ------------------------------------------------ off the record */
-.v-riso .r-off h2 { font-size: clamp(34px, 4vw, 60px); }
-.v-riso .r-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(24px, 3vw, 48px); }
-.v-riso .r-cols h3 { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.7rem; }
-.v-riso .r-cols li { font-size: 18px; line-height: 1.36; margin-bottom: 0.7em; }
-.v-riso .r-cols li b { display: block; font-family: var(--display); font-weight: 700; font-size: 17px; }
+.v-riso .r-offgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(48px, 9vh, 96px) clamp(32px, 6vw, 110px); align-items: start; }
+.v-riso .r-offgrid h3 { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.9rem; }
+.v-riso .r-likes li { font-size: clamp(24px, 2.5vw, 38px); line-height: 1.16; letter-spacing: -0.01em; max-width: 22em; margin-bottom: 0.42em; }
+.v-riso .r-hates li { font-family: var(--display); font-weight: 900; font-size: clamp(26px, 2.9vw, 44px); line-height: 0.98; letter-spacing: -0.015em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.55em; text-wrap: balance; }
+.v-riso .r-favs li { font-style: italic; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.24; max-width: 24em; margin-bottom: 0.5em; }
+.v-riso .r-courses li { font-size: 18px; line-height: 1.36; margin-bottom: 1em; }
+.v-riso .r-courses li b { display: block; font-family: var(--display); font-weight: 850; font-size: clamp(21px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -0.012em; }
 
 /* ------------------------------------------------ the close: the whole print again, Contact beneath */
 .v-riso .r-close .r-band { height: var(--close); margin-bottom: clamp(20px, 4vh, 44px); }
@@ -207,7 +209,7 @@ html[data-v="riso"] { background: #dfe6ff; }
 @media (max-width: 760px) {
   .v-riso { font-size: 17px; --band: 46vh; --plate: 46vh; --close: 34vh; --gap: clamp(64px, 10vh, 96px); }
   .v-riso .r-hero { padding-top: 1vh; }
-  .v-riso .r-nav { justify-content: flex-start; gap: 0 1.1rem; font-size: 16px; }
+  .v-riso .r-nav { flex-wrap: nowrap; gap: 0 0.3rem; font-size: 15px; letter-spacing: -0.01em; }
   .v-riso .r-nav .r-wide { display: none; }
   .v-riso .r-close { display: flex; flex-direction: column; }
   .v-riso .r-close .r-band { order: 2; width: 100%; margin: 2.2rem 0 0; }
@@ -230,7 +232,7 @@ html[data-v="riso"] { background: #dfe6ff; }
   .v-riso .r-club { margin-bottom: 2.6rem; }
   .v-riso .r-record { row-gap: 3rem; }
   .v-riso .r-bill { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
-  .v-riso .r-cols { grid-template-columns: minmax(0, 1fr); }
+  .v-riso .r-offgrid { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
   .v-riso .r-certs { gap: 1.2rem 0.9rem; }
   .v-riso.is-flat .r-fig { order: 0; }
 }

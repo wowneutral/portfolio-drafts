@@ -274,11 +274,11 @@ export default function Riso() {
         {/* Off the record */}
         <section id="off" className="r-sec r-off">
           <h2>Off the record</h2>
-          <div className="r-cols">
-            <div><h3>Likes</h3><ul>{LIKES.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            <div><h3>Dislikes</h3><ul>{DISLIKES.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            <div><h3>Favourites</h3><ul>{FAVOURITES.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            <div><h3>Courses</h3><ul>{COURSES.map((c) => <li key={c.title}><b>{c.provider}, {c.title}</b>{c.note}</li>)}</ul></div>
+          <div className="r-offgrid">
+            <div className="r-likes"><h3>Likes</h3><ul>{LIKES.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className="r-hates"><h3>Dislikes</h3><ul>{DISLIKES.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className="r-favs"><h3>Favourites</h3><ul>{FAVOURITES.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            <div className="r-courses"><h3>Courses</h3><ul>{COURSES.map((c) => <li key={c.title}><b>{c.provider}, {c.title}</b>{c.note}</li>)}</ul></div>
           </div>
         </section>
 
