@@ -51,6 +51,15 @@ const NAME: PaperConfigInput = {
   behavior: { type: 'peel', progress: PEEL.rest, corner: 'bottom-right', radius: PEEL.radius },
 };
 
+// The reverse of the name sheet. Paperlab shades a sheet's underside darker (it is meant to be glimpsed under a curl),
+// so once the sheet has turned edge-on the reverse is shown as a lit face of its own.
+const NAME_BACK: PaperConfigInput = {
+  sheet: { width: 1.5, height: 1 },
+  stock: 'printer',
+  content: { type: 'text', text: PERSON.aside, font: SERIF, size: 68, color: INK, padding: 0.12, valign: 'center', lineHeight: 1.22 },
+  behavior: { type: 'peel', progress: PEEL.rest, corner: 'bottom-left', radius: PEEL.radius },
+};
+
 const WINS: PaperConfigInput[] = DEBATE.wins.map((w) => ({
   sheet: { width: 1.5, height: 0.9 },
   stock: 'printer',
@@ -127,7 +136,7 @@ const CONTACT: PaperConfigInput = {
   behavior: { type: 'settle', relax: 0.6, lift: 0.5, slack: 0.45 },
 };
 const STACK = [...LEAVES, CONTACT];
-const STACK_HEAP = heap(STACK.length, { scatter: 0.05, turn: 7, lift: 0.014 }, { width: 1.5, height: 1 });
+const STACK_HEAP = heap(STACK.length, { scatter: 0.1, turn: 9, lift: 0.014 }, { width: 1.5, height: 1 });
 
 /* ───────────── Scenes ───────────── */
 
@@ -146,20 +155,32 @@ function useProgress(get: (dt: number) => number) {
 
 function NameScene() {
   const cur = useRef(still ? stage.peel : 0.04);
-  const ref = useProgress((dt) => {
+  const front = useProgress((dt) => {
     const want = Math.min(0.97, stage.peel + (stage.over ? 0.05 : 0));
     return (cur.current = still ? want : damp(cur.current, want, 7, dt));
   });
-  // Turned over, the whole sheet shows its reverse, where the aside is printed.
+  const back = useProgress(() => cur.current);
+  // Turning over: the sheet swings round its upright axis; past edge-on it is the reverse that faces the light.
   const g = useRef<Group>(null);
+  const f = useRef<Group>(null);
+  const b = useRef<Group>(null);
+  const a = useRef(stage.turned ? Math.PI : 0);
   useFrame((_, dt) => {
-    if (!g.current) return;
     const to = stage.turned ? Math.PI : 0;
-    g.current.rotation.y = still ? to : damp(g.current.rotation.y, to, 5, Math.min(dt, 0.05));
+    a.current = still ? to : damp(a.current, to, 5, Math.min(dt, 0.05));
+    const over = a.current > Math.PI / 2;
+    if (g.current) g.current.rotation.y = over ? a.current - Math.PI : a.current;
+    if (f.current) f.current.visible = !over;
+    if (b.current) b.current.visible = over;
   });
   return (
     <group ref={g}>
-      <PaperMesh ref={ref} {...NAME} rotation={[0, 0, -0.05]} reducedMotion={still} />
+      <group ref={f}>
+        <PaperMesh ref={front} {...NAME} rotation={[0, 0, -0.05]} reducedMotion={still} />
+      </group>
+      <group ref={b} visible={false}>
+        <PaperMesh ref={back} {...NAME_BACK} rotation={[0, 0, 0.05]} reducedMotion={still} />
+      </group>
     </group>
   );
 }
@@ -227,8 +248,8 @@ function WorkScene({ phone }: { phone: boolean }) {
       const p = PRINT_HEAP[i];
       const rank = (i - pick + n) % n;
       settle(g, i === pick
-        ? { x: 0, y: -0.05, z: 0.24, r: (i % 2 ? 1 : -1) * 0.018, s: 1 }
-        : { x: p.position[0] * 1.2, y: 0.12 + p.position[1], z: -rank * 0.016, r: p.rotation[2], s: 0.88 }, still || first.current);
+        ? { x: 0, y: -0.2, z: 0.24, r: (i % 2 ? 1 : -1) * 0.018, s: 1 }
+        : { x: p.position[0] * 1.5, y: 0.3 + p.position[1] * 0.6, z: -rank * 0.016, r: p.rotation[2], s: 0.84 }, still || first.current);
     });
     first.current = false;
   }, [pick]);
