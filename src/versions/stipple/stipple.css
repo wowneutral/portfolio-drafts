@@ -1,0 +1,247 @@
+/* Draft 132, The stipple. An open book: white paper, black ink, Garamond. */
+html[data-v="stipple"] { background: #f4f2ec; }
+
+.v-stipple {
+  --paper: #f4f2ec;
+  --ink: #111111;
+  --soft: #4a4844;        /* secondary text, 8.6:1 on paper */
+  --rule: rgba(17, 17, 17, 0.22);
+  --serif: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
+  --sans: 'Instrument Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --pad: clamp(20px, 4.2vw, 72px);
+  --gutter: clamp(36px, 6vw, 112px);
+  --gap: clamp(96px, 18vh, 200px);
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.v-stipple ::selection { background: var(--ink); color: var(--paper); }
+.v-stipple :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.v-stipple a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-thickness 0.2s; }
+.v-stipple a:hover { text-decoration-thickness: 3px; }
+.v-stipple b { font-weight: 600; }
+.v-stipple figure { margin: 0; }
+
+/* The lamp's canvas sits behind the book; it never takes the pointer. */
+.v-stipple .s-lamp { position: fixed; inset: 0 0 auto 0; height: 100lvh; z-index: 0; pointer-events: none; }
+.v-stipple .s-open, .v-stipple main, .v-stipple .s-foot { position: relative; z-index: 1; }
+
+/* ------------------------------------------------ the book */
+.v-stipple .s-spread { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); padding: 0 var(--pad); }
+.v-stipple main > .s-spread, .v-stipple main > section { margin-top: var(--gap); }
+.v-stipple .s-page { min-width: 0; }
+/* the gutter: one hairline down the middle of each spread */
+.v-stipple main > .s-spread::before, .v-stipple .s-first::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--rule); }
+
+.v-stipple .s-label { font-family: var(--sans); font-weight: 560; font-size: 15px; line-height: 1.3; letter-spacing: 0.14em; text-transform: uppercase; }
+.v-stipple .s-center { text-align: center; }
+.v-stipple .s-head { font-weight: 400; font-style: italic; font-size: clamp(54px, 6.4vw, 108px); line-height: 0.95; letter-spacing: -0.015em; margin: 0 0 0.5em; }
+.v-stipple .s-body { font-size: clamp(20px, 1.5vw, 23px); line-height: 1.52; max-width: 32em; margin: 0 0 0.9em; text-wrap: pretty; }
+.v-stipple .s-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--sans); font-weight: 560; font-size: 17px; }
+
+/* A plate is an empty place on the page the apple is printed into. */
+.v-stipple .s-plate { position: relative; min-width: 0; }
+.v-stipple .s-turns { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.v-stipple .s-turns:active { cursor: grabbing; }
+.v-stipple .s-plate:focus-visible { outline: 1px solid var(--ink); outline-offset: -1px; }
+.v-stipple .s-folio { display: flex; gap: 1.1em; align-items: baseline; margin-top: 14px; font-style: italic; font-size: 18px; color: var(--soft); }
+.v-stipple .s-folio span { font-family: var(--sans); font-style: normal; font-weight: 560; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.v-stipple .s-fig { display: flex; flex-direction: column; }
+.v-stipple .s-sticky { position: sticky; top: 8vh; height: 76vh; }
+.v-stipple .s-fig .s-folio { position: sticky; top: 85vh; }
+
+/* ------------------------------------------------ first screen: plate left, today right */
+.v-stipple .s-open { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100svh; padding-bottom: 4.5rem; }
+.v-stipple .s-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.2rem; padding: 0.6rem var(--pad); margin-bottom: 2vh; font-family: var(--sans); font-weight: 520; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }
+.v-stipple .s-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.v-stipple .s-nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.v-stipple .s-first { align-items: stretch; }
+.v-stipple .s-left { display: flex; flex-direction: column; }
+.v-stipple .s-big { flex: 1; min-height: 52vh; }
+.v-stipple .s-right { display: flex; flex-direction: column; justify-content: space-between; padding: 2vh 0 0; }
+.v-stipple .s-name { font-weight: 420; font-size: clamp(60px, 7.6vw, 136px); line-height: 0.86; letter-spacing: -0.025em; margin: 0; }
+.v-stipple .s-line { margin: 0.9em 0 0; max-width: 22em; font-style: italic; font-size: clamp(21px, 1.7vw, 27px); line-height: 1.3; color: var(--soft); text-wrap: balance; }
+.v-stipple .s-today { margin-top: 5vh; padding-top: 1.4rem; border-top: 1px solid var(--ink); }
+.v-stipple .s-today .s-label { margin: 0 0 0.9rem; }
+.v-stipple .s-date { margin: 0 0 0.4em; font-style: italic; font-size: clamp(30px, 2.8vw, 46px); line-height: 1.05; }
+.v-stipple .s-note { font-size: clamp(22px, 1.75vw, 28px); line-height: 1.38; max-width: 26em; margin: 0 0 0.6em; text-wrap: pretty; }
+.v-stipple .s-more { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--sans); font-weight: 560; font-size: 16px; }
+
+/* ------------------------------------------------ about */
+.v-stipple .s-text { padding: 2vh 0 0; }
+.v-stipple .s-drop::first-letter { float: left; font-size: 4.4em; line-height: 0.82; padding: 0.06em 0.08em 0 0; font-weight: 450; }
+.v-stipple .s-aside { margin-top: 2.2em; max-width: 30em; font-style: italic; font-size: clamp(21px, 1.6vw, 25px); line-height: 1.4; color: var(--soft); }
+
+/* ------------------------------------------------ debate: a half title, the two titles at display size */
+.v-stipple .s-debate > .s-label { margin-bottom: clamp(24px, 5vh, 56px); }
+.v-stipple .s-wins { text-align: center; }
+.v-stipple .s-champ { margin: 0; font-style: italic; font-weight: 400; font-size: clamp(64px, 9.6vw, 176px); line-height: 1.12; letter-spacing: -0.03em; }
+.v-stipple .s-win h3 { margin: 0.1em 0 0.15em; font-weight: 500; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.1; }
+.v-stipple .s-where { font-family: var(--sans); font-weight: 520; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
+.v-stipple .s-after { margin-top: clamp(72px, 13vh, 150px); }
+.v-stipple .s-next .s-label { margin-bottom: 1.4rem; }
+.v-stipple .s-next p { margin: 0 0 1.4rem; }
+.v-stipple .s-next b { display: block; font-weight: 450; font-size: clamp(40px, 4.4vw, 72px); line-height: 1; letter-spacing: -0.02em; }
+.v-stipple .s-next span { display: block; margin-top: 0.3em; font-style: italic; font-size: 21px; color: var(--soft); }
+.v-stipple .s-team h3 { margin: 0; font-weight: 450; font-style: italic; font-size: clamp(54px, 6.4vw, 108px); line-height: 0.95; letter-spacing: -0.02em; }
+.v-stipple .s-role { margin: 0.6rem 0 1.4rem; font-family: var(--sans); font-weight: 560; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ------------------------------------------------ research: a title page and the abstract */
+.v-stipple .s-paper { margin-top: 1.4rem; }
+.v-stipple .s-title { padding: clamp(40px, 9vh, 110px) 0 clamp(36px, 7vh, 80px); text-align: center; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.v-stipple .s-title h3 { margin: 0 auto; max-width: 15em; font-weight: 450; font-size: clamp(32px, 3.2vw, 54px); line-height: 1.1; letter-spacing: -0.012em; text-wrap: balance; }
+.v-stipple .s-by { margin: 1.6em 0 0.2em; font-variant: small-caps; letter-spacing: 0.08em; font-size: 24px; }
+.v-stipple .s-meta { font-style: italic; font-size: 19px; color: var(--soft); margin: 0; }
+.v-stipple blockquote { margin: clamp(36px, 7vh, 72px) auto; max-width: 24em; text-align: center; }
+.v-stipple blockquote p { margin: 0; font-style: italic; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.3; }
+.v-stipple blockquote cite { display: block; margin-top: 0.7rem; font-family: var(--sans); font-style: normal; font-weight: 520; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+.v-stipple .s-paper h4 { margin: 0 0 1rem; }
+.v-stipple .s-abstract { max-width: none; text-align: justify; hyphens: auto; }
+.v-stipple .s-ladders { margin: 2rem 0; padding: 0; list-style: none; font-size: 19px; line-height: 1.45; }
+.v-stipple .s-ladders li { padding-left: 1.4em; text-indent: -1.4em; margin-bottom: 0.5em; }
+.v-stipple .s-keys { margin: 0 0 0.4rem; font-style: italic; font-size: 20px; line-height: 1.45; }
+.v-stipple .s-keys .s-label { display: block; font-style: normal; margin-bottom: 0.3rem; }
+.v-stipple .s-links { display: flex; flex-wrap: wrap; gap: 0 1.8rem; }
+.v-stipple .s-prayer { margin-top: clamp(56px, 10vh, 110px); padding-top: 1.4rem; border-top: 1px solid var(--rule); max-width: 34em; }
+.v-stipple .s-prayer h3 { margin: 0 0 0.2em; font-weight: 450; font-style: italic; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.15; }
+.v-stipple .s-prayer .s-meta { margin-bottom: 0.8em; }
+
+/* ------------------------------------------------ work: captions left, plates right */
+.v-stipple .s-workhead { align-items: end; margin-bottom: clamp(48px, 9vh, 110px); }
+.v-stipple .s-workhead .s-head { margin: 0; }
+.v-stipple .s-item { align-items: center; padding-top: clamp(48px, 10vh, 120px); padding-bottom: clamp(48px, 10vh, 120px); }
+.v-stipple .s-item::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--rule); }
+.v-stipple .s-cap { justify-self: end; max-width: 30em; }
+.v-stipple .s-cap h3 { margin: 0.25em 0 0.35em; font-weight: 420; font-size: clamp(46px, 5vw, 86px); line-height: 0.95; letter-spacing: -0.02em; }
+.v-stipple .s-stack { margin: 0.2em 0 0; font-style: italic; font-size: 19px; color: var(--soft); }
+.v-stipple .s-shot { padding: 14px; background: #ffffff; box-shadow: 0 0 0 1px var(--rule); }
+.v-stipple .s-inset .s-shot { width: 78%; justify-self: center; }
+.v-stipple .s-shot img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); transition: filter 0.5s ease; }
+.v-stipple .s-item:hover .s-shot img, .v-stipple .s-item:focus-within .s-shot img { filter: none; }
+
+/* ------------------------------------------------ notes and GitHub: an index */
+.v-stipple .s-index { border-top: 1px solid var(--ink); }
+.v-stipple .s-index details { border-bottom: 1px solid var(--rule); }
+.v-stipple .s-index summary { display: flex; align-items: center; justify-content: space-between; min-height: 60px; cursor: pointer; list-style: none; font-style: italic; font-size: clamp(24px, 2vw, 32px); }
+.v-stipple .s-index summary::-webkit-details-marker { display: none; }
+.v-stipple .s-index summary::after { content: '+'; font-family: var(--sans); font-style: normal; font-size: 22px; }
+.v-stipple .s-index details[open] summary::after { content: '\2212'; }
+.v-stipple .s-index summary:hover time { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.v-stipple .s-index details .s-body { padding-bottom: 0.4em; }
+.v-stipple .s-gh { margin-top: var(--gap); }
+.v-stipple .s-count { font-weight: 450; font-style: italic; font-size: 2.2em; line-height: 1; }
+.v-stipple .s-gh h3 { margin: 2.2rem 0 0.8rem; }
+.v-stipple .s-commits, .v-stipple .s-repos { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.v-stipple .s-commits li, .v-stipple .s-repos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.v-stipple .s-commits a, .v-stipple .s-repos a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.15; }
+.v-stipple .s-commits span, .v-stipple .s-repos span { grid-column: 1 / -1; font-size: 18px; line-height: 1.4; color: var(--soft); }
+.v-stipple .s-repos i { align-self: center; font-family: var(--sans); font-style: normal; font-weight: 520; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ------------------------------------------------ now: two pages of type */
+.v-stipple .s-now .s-label { margin: 0 0 1.4rem; }
+.v-stipple .s-club { margin: 0; font-size: clamp(30px, 3vw, 50px); line-height: 1.14; letter-spacing: -0.01em; }
+.v-stipple .s-club b { font-weight: 450; font-style: italic; }
+.v-stipple .s-status { margin: 2.4rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-style: italic; font-size: clamp(21px, 1.6vw, 25px); line-height: 1.4; color: var(--soft); max-width: 26em; }
+.v-stipple .s-shelves { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.v-stipple .s-shelves li { font-size: clamp(40px, 4.6vw, 80px); line-height: 1.02; letter-spacing: -0.02em; }
+.v-stipple .s-shelves li:nth-child(even) { font-style: italic; padding-left: 1.2em; }
+
+/* ------------------------------------------------ record */
+.v-stipple .s-honours { margin: 0; padding: 0; list-style: none; }
+.v-stipple .s-honours li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); column-gap: 0.6em; padding: 0.55em 0; border-bottom: 1px solid var(--rule); font-size: 20px; line-height: 1.3; }
+.v-stipple .s-honours b { font-weight: 450; }
+.v-stipple .s-honours i { grid-column: 2; color: var(--soft); font-size: 18px; }
+.v-stipple .s-num { grid-row: span 2; font-family: var(--sans); font-weight: 520; font-size: 14px; letter-spacing: 0.1em; padding-top: 0.3em; }
+.v-stipple .s-honours .s-top b { font-style: italic; font-size: clamp(28px, 2.6vw, 42px); line-height: 1.05; letter-spacing: -0.012em; }
+.v-stipple .s-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2.4rem 0 0; font-size: 18px; line-height: 1.3; }
+.v-stipple .s-stats b { display: block; font-weight: 420; font-style: italic; font-size: clamp(44px, 4.4vw, 72px); line-height: 1; }
+.v-stipple .s-certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; align-content: start; padding-top: 1.2rem; }
+.v-stipple .s-cert { display: block; padding: 12px 12px 16px; background: #ffffff; box-shadow: 0 0 0 1px var(--rule); text-decoration: none; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.v-stipple .s-cert:nth-child(2) { margin-top: 5rem; }
+.v-stipple .s-cert:hover, .v-stipple .s-cert:focus-visible { transform: translateY(-6px); }
+.v-stipple .s-cert img { display: block; width: 100%; height: auto; }
+.v-stipple .s-cert span { display: block; padding-top: 12px; font-style: italic; font-size: 17px; line-height: 1.3; color: var(--soft); }
+.v-stipple .s-cert b { display: block; font-style: normal; font-weight: 500; font-size: 21px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+
+/* ------------------------------------------------ off the record: an appendix */
+.v-stipple .s-off > .s-label { margin-bottom: clamp(24px, 5vh, 56px); }
+.v-stipple .s-sub { margin: 0 0 0.8rem; font-family: var(--sans); font-weight: 560; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
+.v-stipple .s-sub:not(:first-child) { margin-top: 3rem; }
+.v-stipple .s-off ul { margin: 0; padding: 0; list-style: none; }
+.v-stipple .s-likes li, .v-stipple .s-hates li { font-size: clamp(24px, 2.1vw, 34px); line-height: 1.2; margin-bottom: 0.4em; }
+.v-stipple .s-hates li { font-style: italic; }
+.v-stipple .s-favs li, .v-stipple .s-courses li { font-size: 20px; line-height: 1.4; margin-bottom: 0.6em; }
+.v-stipple .s-courses b { font-weight: 500; }
+
+/* ------------------------------------------------ the close */
+.v-stipple .s-close .s-big { flex: none; height: 62vh; }
+.v-stipple .s-contact { align-self: center; }
+.v-stipple .s-contact ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.v-stipple .s-contact li { display: grid; grid-template-columns: 11em minmax(0, 1fr); align-items: baseline; column-gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rule); }
+.v-stipple .s-contact .s-label { font-size: 14px; }
+.v-stipple .s-contact a, .v-stipple .s-contact b { display: inline-flex; align-items: center; min-height: 44px; font-weight: 420; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.15; overflow-wrap: anywhere; }
+.v-stipple .s-foot { margin-top: 40px; padding: 1.4rem var(--pad) 5rem; border-top: 1px solid var(--rule); font-size: 18px; line-height: 1.5; color: var(--soft); text-align: center; }
+.v-stipple .s-foot p { margin: 0 auto; max-width: 52em; }
+.v-stipple .s-foot p:first-child { font-style: italic; color: var(--ink); }
+
+/* ------------------------------------------------ no WebGL, or reduced motion: the same pages, the name in flat type */
+.v-stipple.is-flat .s-big { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.v-stipple .s-flatname { margin: 0; font-style: italic; font-weight: 400; font-size: clamp(72px, 12vw, 210px); line-height: 0.85; letter-spacing: -0.03em; text-align: center; }
+.v-stipple.is-flat .s-name { font-size: clamp(44px, 4.4vw, 72px); }
+.v-stipple.is-flat .s-sticky { display: none; }
+.v-stipple.is-flat .s-fig .s-folio { position: static; }
+.v-stipple.is-flat main > .s-spread:has(> .s-fig .s-sticky) { grid-template-columns: minmax(0, 1fr); }
+.v-stipple.is-flat main > .s-spread:has(> .s-fig .s-sticky)::before { display: none; }
+.v-stipple.is-flat .s-fig:has(.s-sticky) { display: none; }
+
+/* ------------------------------------------------ phone: plate above, page below */
+@media (max-width: 760px) {
+  .v-stipple { font-size: 17px; --gap: clamp(72px, 11vh, 110px); }
+  .v-stipple .s-spread { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .v-stipple main > .s-spread::before, .v-stipple .s-first::before, .v-stipple .s-item::before { display: none; }
+  .v-stipple .s-nav { flex-wrap: nowrap; gap: 0 0.4rem; margin-bottom: 0; font-size: 13px; letter-spacing: 0.06em; }
+  .v-stipple .s-nav .s-wide { display: none; }
+  .v-stipple .s-open { min-height: 0; padding-bottom: 2rem; }
+  .v-stipple .s-big { min-height: 34svh; flex: none; height: 34svh; }
+  .v-stipple .s-first .s-folio { margin-top: 6px; font-size: 16px; }
+  .v-stipple .s-right { padding: 0; }
+  .v-stipple .s-name { font-size: clamp(52px, 15vw, 72px); }
+  .v-stipple .s-line { font-size: 19px; margin-top: 0.6em; }
+  .v-stipple .s-today { margin-top: 1.4rem; padding-top: 1rem; }
+  .v-stipple .s-date { font-size: 26px; }
+  .v-stipple .s-note { font-size: 19px; }
+  .v-stipple .s-body { font-size: 18px; }
+  .v-stipple .s-fig { order: -1; }
+  .v-stipple .s-sticky { position: relative; top: auto; height: 42svh; }
+  .v-stipple .s-fig .s-folio { position: static; }
+  .v-stipple .s-champ { font-size: clamp(64px, 19vw, 96px); }
+  .v-stipple .s-wins { row-gap: 3rem; }
+  .v-stipple .s-cap { justify-self: start; }
+  .v-stipple .s-item { padding-top: 40px; padding-bottom: 0; }
+  .v-stipple .s-item .s-shot { order: -1; }
+  .v-stipple .s-inset .s-shot { width: 88%; }
+  .v-stipple .s-shot { padding: 8px; }
+  .v-stipple .s-shot img { filter: none; }
+  .v-stipple .s-certs { gap: 1rem; }
+  .v-stipple .s-cert:nth-child(2) { margin-top: 2.4rem; }
+  .v-stipple .s-stats b { font-size: 40px; }
+  .v-stipple .s-close .s-big { min-height: 0; height: 46svh; }
+  .v-stipple .s-contact li { grid-template-columns: minmax(0, 1fr); }
+  .v-stipple .s-contact a, .v-stipple .s-contact b { font-size: 22px; }
+  .v-stipple .s-shelves li { font-size: 40px; }
+  .v-stipple .s-sub:not(:first-child) { margin-top: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-stipple .s-cert, .v-stipple .s-shot img, .v-stipple a { transition: none; }
+}
