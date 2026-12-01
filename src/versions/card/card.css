@@ -1,0 +1,207 @@
+/* Draft 142, The card. Newsprint, black, one fight-card red. Big Shoulders Display for the bill, Newsreader to read. */
+html[data-v='card'] { background: #ebe6d9; }
+
+.v-card {
+  --paper: #ebe6d9;
+  --ink: #111111;
+  --quiet: #4a463e;     /* 7.6:1 on paper */
+  --red: #b8221a;       /* fight-card red, deepened from #d0281c so small red text passes 4.5:1 on newsprint */
+  --display: 'Big Shoulders Display Variable', 'Big Shoulders Display', sans-serif;
+  --text: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --gut: clamp(16px, 3vw, 48px);
+  --col: min(1180px, calc(100vw - 2 * var(--gut)));
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+.v-card ::selection { background: var(--red); color: #fff; }
+.v-card a { color: inherit; text-decoration: none; }
+.v-card :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.v-card ul, .v-card ol { list-style: none; margin: 0; padding: 0; }
+.v-card h1, .v-card h2, .v-card h3, .v-card h4, .v-card p { margin: 0; font-weight: inherit; font-size: inherit; }
+.v-card img { display: block; max-width: 100%; height: auto; }
+
+/* The engine's rows and fitted lines (kept from draft 50) */
+.v-card .cd-fit, .v-card .po-row { display: block; white-space: nowrap; width: 100%; font-family: var(--display); text-transform: uppercase; }
+.v-card .po-in { display: inline-block; transform-origin: 0 60%; }
+.v-card .po-word { display: inline-block; white-space: nowrap; }
+.v-card .po-l { display: inline-block; font-variation-settings: 'wght' var(--w0, 640); }
+.v-card .po-measure-rest .po-l { font-variation-settings: 'wght' var(--w0, 640) !important; }
+.v-card .po-measure-peak .po-l { font-variation-settings: 'wght' var(--w1, 640) !important; }
+.v-card .po-row { line-height: 0.92; padding-bottom: 0.03em; }
+.v-card .cd-fit { font-variation-settings: 'wght' 800; line-height: 0.9; padding-top: 0.14em; }
+
+/* The column every part of the bill hangs from */
+.v-card .cd-hero, .v-card .cd-sec { width: var(--col); margin: 0 auto; }
+.v-card .cd-sec { padding: clamp(72px, 9vw, 140px) 0 0; scroll-margin-top: 8px; }
+.v-card .cd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 9px 0 8px; margin-bottom: clamp(28px, 3.4vw, 52px); font-size: 17px; }
+.v-card .cd-head h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.14em; font-variation-settings: 'wght' 800; font-size: 18px; }
+.v-card .cd-head p { color: var(--quiet); }
+.v-card .cd-label { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.12em; font-variation-settings: 'wght' 800; font-size: 17px; line-height: 1.3; }
+.v-card .cd-body { font-size: 18px; line-height: 1.55; }
+.v-card .cd-quiet { color: var(--quiet); }
+.v-card .cd-go { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); font-variation-settings: 'wght' 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 18px; border-bottom: 2px solid currentColor; line-height: 1; padding-top: 6px; }
+.v-card .cd-go:hover { color: var(--red); }
+
+/* ---------- 1. The bill ---------- */
+.v-card .cd-hero { min-height: 100svh; display: flex; flex-direction: column; padding: clamp(14px, 2vh, 24px) 0 clamp(14px, 2vh, 22px); touch-action: pan-y; }
+.v-card .cd-mast { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 6px 28px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0 9px; }
+.v-card .cd-name { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.16em; font-variation-settings: 'wght' 900; font-size: clamp(20px, 1.9vw, 26px); line-height: 1; }
+.v-card .cd-line { font-size: 17px; line-height: 1.35; text-align: right; }
+.v-card .cd-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 clamp(12px, 2.2vw, 34px); border-bottom: 1px solid var(--ink); }
+.v-card .cd-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.12em; font-variation-settings: 'wght' 700; font-size: 17px; }
+.v-card .cd-nav a:hover { color: var(--red); }
+.v-card .cd-bill { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: clamp(8px, 1.2vh, 16px) 0 4px; border-bottom: 3px solid var(--ink); }
+.v-card .cd-bill li { display: grid; grid-template-columns: minmax(0, 1fr) clamp(120px, 13vw, 180px); gap: 0 clamp(14px, 2vw, 32px); align-items: end; padding: 0.35vh 0; }
+.v-card .cd-bill li + li { border-top: 1px solid rgba(17, 17, 17, 0.28); }
+.v-card .cd-bill li:nth-child(3) { border-top: 3px solid var(--ink); }
+.v-card .cd-billrow { display: block; min-width: 0; }
+.v-card .cd-rows { display: block; }
+.v-card .cd-red .cd-rows { color: var(--red); }
+.v-card a.cd-billrow:hover .cd-rows { color: var(--red); }
+.v-card .cd-red a.cd-billrow:hover .cd-rows { color: var(--ink); }
+.v-card .cd-detail { font-size: 17px; line-height: 1.2; text-align: right; padding-bottom: 0.4em; color: var(--quiet); }
+.v-card .cd-red .cd-detail { color: var(--red); font-weight: 600; }
+.v-card .cd-hint { margin-top: 10px; padding-top: 8px; border-top: 3px solid var(--ink); font-size: 17px; text-align: center; color: var(--quiet); font-style: normal; }
+
+/* ---------- 2. The small print ---------- */
+.v-card .cd-short .cd-fit { font-variation-settings: 'wght' 900; text-align: center; }
+.v-card .cd-short .po-in { transform-origin: 50% 60%; }
+.v-card .cd-print { margin-top: clamp(28px, 3.4vw, 52px); column-count: 3; column-gap: clamp(24px, 3vw, 48px); column-rule: 1px solid var(--ink); font-size: 18px; line-height: 1.55; text-align: justify; hyphens: auto; }
+.v-card .cd-print p + p { margin-top: 1em; }
+.v-card .cd-print p:first-child::first-letter { font-family: var(--display); font-variation-settings: 'wght' 900; float: left; font-size: 4.2em; line-height: 0.82; padding: 0.04em 0.08em 0 0; }
+.v-card .cd-aside { font-style: italic; break-inside: avoid; }
+
+/* ---------- 3. Main events ---------- */
+.v-card .cd-wins { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 3px solid var(--ink); }
+.v-card .cd-win { padding: clamp(16px, 2vw, 28px) clamp(14px, 2.4vw, 36px) clamp(20px, 2.4vw, 34px); text-align: center; }
+.v-card .cd-win + .cd-win { border-left: 1px solid var(--ink); }
+.v-card .cd-wtitle { color: var(--red); }
+.v-card .cd-wtitle .cd-fit { font-variation-settings: 'wght' 900; }
+.v-card .cd-wtitle .po-in { transform-origin: 50% 60%; }
+.v-card .cd-wevent { margin-top: 14px; font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 800; font-size: clamp(26px, 3vw, 46px); line-height: 1; }
+.v-card .cd-wwhere { margin-top: 8px; font-size: clamp(19px, 1.6vw, 24px); font-style: italic; }
+.v-card .cd-team { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(28px, 4vw, 64px); align-items: end; margin-top: clamp(56px, 7vw, 110px); border-top: 3px solid var(--ink); padding-top: 14px; scroll-margin-top: 16px; }
+.v-card .cd-role { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.14em; font-variation-settings: 'wght' 800; font-size: 18px; color: var(--red); margin-bottom: 8px; }
+.v-card .cd-teamname .cd-fit { font-variation-settings: 'wght' 900; }
+.v-card .cd-teamname a:hover { color: var(--red); }
+.v-card .cd-teamtext { display: grid; gap: 14px; justify-items: start; }
+.v-card .cd-rec { font-style: italic; }
+
+/* ---------- 4. On the record ---------- */
+.v-card .cd-certs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); max-width: 860px; margin: 0 auto; }
+.v-card .cd-certs a { display: grid; gap: 6px; text-align: center; }
+.v-card .cd-certs img { border: 1px solid var(--ink); padding: 10px; background: var(--paper); margin-bottom: 10px; }
+.v-card .cd-certs a:hover img { border-color: var(--red); }
+.v-card .cd-certname { font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 800; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+.v-card .cd-certs a:hover .cd-certname { color: var(--red); }
+.v-card .cd-certnote { color: var(--quiet); }
+
+/* ---------- 5. The paper ---------- */
+.v-card .cd-ptitle { text-align: center; }
+.v-card .cd-ptitle .po-in { transform-origin: 50% 60%; }
+.v-card .cd-psub { display: block; margin: 14px auto 0; max-width: 30ch; font-size: clamp(24px, 2.6vw, 40px); line-height: 1.15; font-style: italic; text-wrap: balance; }
+.v-card .cd-pgrid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: clamp(32px, 4vw, 60px); border-top: 1px solid var(--ink); padding-top: 22px; }
+.v-card .cd-abstract { column-count: 2; column-gap: clamp(24px, 3vw, 44px); font-size: 18px; line-height: 1.58; text-align: justify; hyphens: auto; }
+.v-card .cd-pside { border-left: 1px solid var(--ink); padding-left: clamp(18px, 2.4vw, 32px); display: grid; align-content: start; gap: 10px; }
+.v-card .cd-keys { margin-bottom: 18px; }
+.v-card .cd-plinks li { border-bottom: 1px solid rgba(17, 17, 17, 0.28); }
+.v-card .cd-plinks a { display: flex; align-items: center; min-height: 48px; font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 800; font-size: 24px; letter-spacing: 0.04em; }
+.v-card .cd-plinks a:hover { color: var(--red); }
+.v-card .cd-wess { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); border-top: 3px solid var(--ink); padding-top: 16px; }
+.v-card .cd-wesst { font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 800; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; }
+
+/* ---------- 6. Also on the bill: a two-column bill of inset cuts ---------- */
+.v-card .cd-cuts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+.v-card .cd-cut { display: flex; flex-direction: column; gap: 12px; padding: 22px clamp(16px, 2.6vw, 40px) clamp(30px, 3.4vw, 52px); border-top: 1px solid var(--ink); }
+.v-card .cd-cut:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--ink); }
+.v-card .cd-cut:nth-child(even) { padding-right: 0; }
+.v-card .cd-cut:nth-child(-n+2) { border-top: 3px solid var(--ink); }
+.v-card .cd-kind { font-size: 17px; color: var(--quiet); }
+.v-card .cd-kind span { font-family: var(--display); font-variation-settings: 'wght' 800; color: var(--red); margin-right: 6px; }
+.v-card .cd-cutname .cd-fit { font-variation-settings: 'wght' 900; }
+.v-card .cd-cutname a:hover { color: var(--red); }
+.v-card .cd-cut img { width: 100%; aspect-ratio: 1200 / 700; object-fit: cover; object-position: top; border: 1px solid var(--ink); padding: 8px; background: var(--paper); filter: grayscale(1) contrast(1.05); transition: filter 0.4s; }
+.v-card .cd-cut:hover img, .v-card .cd-cut:focus-within img { filter: none; }
+.v-card .cd-stack { font-size: 17px; color: var(--quiet); }
+.v-card .cd-cut .cd-go { align-self: flex-start; margin-top: auto; }
+
+/* ---------- 7. Notice and late results ---------- */
+.v-card .cd-late { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(28px, 4vw, 64px); align-items: start; }
+.v-card .cd-todaycol, .v-card .cd-ghcol { scroll-margin-top: 16px; }
+.v-card .cd-notice { border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 5px; margin: 6px; padding: clamp(22px, 3vw, 44px); text-align: center; }
+.v-card .cd-ndate { font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 900; color: var(--red); font-size: clamp(34px, 4.2vw, 64px); line-height: 0.95; }
+.v-card .cd-nbody { margin-top: 20px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.5; text-align: left; display: grid; gap: 0.8em; }
+.v-card .cd-earlier { margin-top: 34px; }
+.v-card .cd-earlier li { border-bottom: 1px solid rgba(17, 17, 17, 0.28); }
+.v-card .cd-earlier button { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 48px; cursor: pointer; font-size: 18px; }
+.v-card .cd-earlier button:hover time { color: var(--red); }
+.v-card .cd-earlier button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.v-card .cd-opened { padding: 4px 0 18px; display: grid; gap: 0.7em; }
+.v-card .cd-ghcol .cd-label { margin: 4px 0 8px; }
+.v-card .cd-results { margin-bottom: 24px; }
+.v-card .cd-results li { border-bottom: 1px solid rgba(17, 17, 17, 0.28); }
+.v-card .cd-results a { display: grid; gap: 2px; padding: 10px 0; font-size: 17px; line-height: 1.4; }
+.v-card .cd-rname { font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 800; font-size: 22px; line-height: 1.05; overflow-wrap: anywhere; }
+.v-card .cd-results a:hover .cd-rname { color: var(--red); }
+
+/* ---------- 8. Between bouts ---------- */
+.v-card .cd-nowgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(28px, 4vw, 64px); }
+.v-card .cd-nowgrid > div + div { border-left: 1px solid var(--ink); padding-left: clamp(18px, 3vw, 48px); }
+.v-card .cd-nowgrid .cd-label { margin-bottom: 10px; }
+.v-card .cd-shelves { display: flex; flex-wrap: wrap; gap: 0 18px; margin-bottom: 12px; font-family: var(--display); text-transform: uppercase; font-variation-settings: 'wght' 900; font-size: clamp(30px, 3.4vw, 52px); line-height: 1; }
+.v-card .cd-status { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 20px; font-style: italic; }
+.v-card .cd-off { margin-top: clamp(48px, 6vw, 88px); border-top: 3px solid var(--ink); padding-top: 12px; }
+.v-card .cd-offh { margin-bottom: 18px; }
+.v-card .cd-offgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(18px, 2.4vw, 36px); font-size: 17px; line-height: 1.45; }
+.v-card .cd-offgrid .cd-label { color: var(--red); margin-bottom: 8px; }
+.v-card .cd-offgrid li + li { margin-top: 6px; }
+
+/* ---------- 9. The foot of the bill ---------- */
+.v-card .cd-foot { padding-bottom: 96px; }
+.v-card .cd-upnext { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0 9px; text-align: center; font-family: var(--display); text-transform: uppercase; letter-spacing: 0.3em; font-variation-settings: 'wght' 900; font-size: clamp(20px, 2vw, 28px); color: var(--red); }
+.v-card .cd-venues li { display: grid; justify-items: center; text-align: center; padding: clamp(14px, 2vw, 28px) 0 clamp(16px, 2vw, 26px); border-bottom: 1px solid var(--ink); }
+.v-card .cd-venues .po-row { text-align: center; }
+.v-card .cd-venues .po-in { transform-origin: 50% 60%; }
+.v-card .cd-venues li:last-child { border-bottom: 3px solid var(--ink); }
+.v-card .cd-vevent { margin-top: 10px; font-size: clamp(19px, 1.7vw, 26px); font-style: italic; }
+.v-card .cd-contact { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 16px 24px; margin-top: clamp(40px, 5vw, 72px); border-top: 3px solid var(--ink); padding-top: 14px; scroll-margin-top: 16px; }
+.v-card .cd-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(20px, 2.6vw, 44px); }
+.v-card .cd-links li { display: grid; gap: 2px; font-size: 18px; }
+.v-card .cd-links a { overflow-wrap: anywhere; min-height: 28px; }
+.v-card .cd-links a:hover { color: var(--red); }
+.v-card .cd-colophon { margin-top: clamp(48px, 6vw, 90px); border-top: 1px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 12px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 17px; color: var(--quiet); }
+.v-card .cd-colophon a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+.v-card .cd-colophon p { align-self: center; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 760px) {
+  .v-card { font-size: 17px; }
+  .v-card .cd-mast { grid-template-columns: 1fr; }
+  .v-card .cd-line { text-align: left; font-size: 16px; }
+  .v-card .cd-nav { justify-content: flex-start; gap: 0 14px; }
+  .v-card .cd-nav a { font-size: 16px; min-height: 40px; }
+  .v-card .cd-bill li { grid-template-columns: minmax(0, 1fr); padding: 5px 0; }
+  .v-card .cd-detail { text-align: left; font-size: 16px; padding: 2px 0 0; }
+  .v-card .cd-print { column-count: 1; text-align: left; }
+  .v-card .cd-wins { grid-template-columns: minmax(0, 1fr); }
+  .v-card .cd-win + .cd-win { border-left: 0; border-top: 1px solid var(--ink); }
+  .v-card .cd-team, .v-card .cd-pgrid, .v-card .cd-wess, .v-card .cd-late, .v-card .cd-nowgrid, .v-card .cd-contact { grid-template-columns: minmax(0, 1fr); }
+  .v-card .cd-abstract { column-count: 1; text-align: left; }
+  .v-card .cd-pside, .v-card .cd-nowgrid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); padding-top: 16px; }
+  .v-card .cd-certs { gap: 16px; }
+  .v-card .cd-cuts { grid-template-columns: minmax(0, 1fr); }
+  .v-card .cd-cut, .v-card .cd-cut:nth-child(odd), .v-card .cd-cut:nth-child(even) { padding: 18px 0 32px; border-right: 0; }
+  .v-card .cd-cut:nth-child(2) { border-top: 1px solid var(--ink); }
+  .v-card .cd-offgrid { grid-template-columns: 1fr 1fr; }
+  .v-card .cd-links { grid-template-columns: minmax(0, 1fr); }
+  .v-card .cd-colophon { padding-bottom: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-card .cd-cut img { transition: none; }
+}
