@@ -1,0 +1,1036 @@
+/* Draft 112, The signal. Page styles; the reveal's own styles are in base.css and at the end of this file. */
+
+html[data-v='signal'] {
+	background: #0c0c0c;
+}
+
+.v-signal {
+	--paper: #0c0c0c;
+	--ink: #f4f2ec;
+	--soft: #a9a59b;
+	--accent: #f2c40f;
+	--rule: rgb(244 242 236 / 18%);
+
+	--wide: 'Archivo Variable', 'Arial Black', system-ui, sans-serif;
+	--mono: 'Chivo Mono', ui-monospace, monospace;
+	--serif: var(--wide);
+	--sans: var(--wide);
+
+	--size-statement: round(clamp(1.75rem, 4.2vw, 5.25rem), 1px);
+	--leading-statement: round(var(--size-statement) * 1.08, 1px);
+	--tracking-statement: -0.02em;
+	--size-lead: round(clamp(2.1rem, 9vw, 2.6rem), 1px);
+	--size-display: round(clamp(3.5rem, 13vw, 15rem), 1px);
+	--size-mid: round(clamp(1.5rem, 2.6vw, 3rem), 1px);
+	--size-reading: clamp(1.125rem, 1.45vw, 1.5rem);
+	--size-label: 0.875rem;
+	--leading-label: 1.45;
+	--size-small: 1rem;
+	--leading-small: round(var(--size-small) * 1.4, 1px);
+	--weight-text: 720;
+
+	--margin: 16px;
+	--gutter: 16px;
+	--masthead: 9rem;
+
+	--color-strong: var(--ink);
+	--color-text: var(--soft);
+	--color-dim: var(--accent);
+	--color-link: var(--ink);
+	--color-line: var(--rule);
+	--color-bg: var(--paper);
+
+	min-height: 100vh;
+	padding: 0 var(--margin);
+	overflow-x: clip;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--wide);
+	font-stretch: 112%;
+	font-size: var(--size-small);
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+@media screen and (min-width: 53em) {
+	.v-signal {
+		--margin: 32px;
+		--gutter: 32px;
+		--size-small: 1.125rem;
+		--masthead: 5.5rem;
+		--size-lead: round(clamp(2.6rem, min(6.1vw, 9.2svh), 8rem), 1px);
+	}
+}
+
+.v-signal ::selection {
+	background: var(--accent);
+	color: var(--paper);
+}
+
+.v-signal :is(h1, h2, h3, h4, p, figure, blockquote, ul, ol) {
+	margin: 0;
+	padding: 0;
+}
+
+.v-signal :is(ul, ol) {
+	list-style: none;
+}
+
+.v-signal a:focus-visible,
+.v-signal button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+.v-signal [tabindex='-1']:focus {
+	outline: none;
+}
+
+.v-signal .mono,
+.v-signal .label,
+.v-signal .variation__title {
+	font-family: var(--mono);
+	font-size: var(--size-label);
+	font-weight: 400;
+	line-height: var(--leading-label);
+	letter-spacing: 0;
+	color: var(--soft);
+}
+
+.v-signal .variation__title {
+	color: var(--accent);
+	font-weight: 500;
+}
+
+.v-signal .soft {
+	color: var(--soft);
+}
+
+/* Sizes a passage can take */
+.v-signal .is-lead {
+	--size-statement: var(--size-lead);
+	--leading-statement: round(var(--size-lead) * 1.04, 1px);
+	--tracking-statement: -0.03em;
+	--size-small: clamp(1rem, 1.7vw, 1.75rem);
+	--leading-small: round(var(--size-small) * 1.3, 1px);
+}
+
+.v-signal .is-lead .statement {
+	font-stretch: 125%;
+	font-weight: 760;
+	text-wrap: balance;
+}
+
+.v-signal .is-big .statement {
+	font-stretch: 118%;
+	text-wrap: balance;
+}
+
+.v-signal .is-mid {
+	--size-statement: var(--size-mid);
+	--leading-statement: round(var(--size-mid) * 1.22, 1px);
+	--tracking-statement: -0.012em;
+	--weight-text: 560;
+}
+
+/* the notes: mono, black on the white block */
+.v-signal [data-variation] .card__text {
+	max-width: calc(var(--size-small) * 24);
+	font-family: var(--mono);
+	font-size: var(--size-small);
+	line-height: var(--leading-small);
+	letter-spacing: 0;
+	font-weight: 500;
+	color: var(--paper);
+}
+
+.v-signal .card__line {
+	display: block;
+}
+
+.v-signal .term {
+	color: var(--accent);
+}
+
+/* Links out */
+.v-signal .out,
+.v-signal .colophon a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-thickness: max(1px, 0.06em);
+	text-underline-offset: 0.18em;
+	text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+	transition: text-decoration-color 0.3s;
+}
+
+.v-signal .out:hover,
+.v-signal .colophon a:hover {
+	text-decoration-color: currentColor;
+}
+
+/* The top: his name, his line, the way round */
+.v-signal .masthead {
+	display: grid;
+	grid-template-columns: 100%;
+	column-gap: var(--gutter);
+	align-items: baseline;
+	padding-top: 18px;
+	min-height: var(--masthead);
+	align-content: start;
+	font-family: var(--mono);
+	font-size: var(--size-label);
+	line-height: var(--leading-label);
+}
+
+.v-signal .masthead__name {
+	font-family: var(--wide);
+	font-stretch: 125%;
+	font-size: 1rem;
+	font-weight: 800;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+}
+
+.v-signal .masthead__line {
+	color: var(--soft);
+}
+
+.v-signal .masthead__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+	margin-top: 4px;
+}
+
+.v-signal .masthead__nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.3em;
+	text-decoration-color: transparent;
+	transition:
+		color 0.3s,
+		text-decoration-color 0.3s;
+}
+
+.v-signal .masthead__nav a:hover {
+	color: var(--accent);
+	text-decoration-color: currentColor;
+}
+
+/* The first screen: the sentence, as large as the screen allows, then the two titles */
+.v-signal .opening {
+	padding-bottom: 140px;
+}
+
+.v-signal .opening > .passage {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: calc(100svh - var(--masthead));
+	padding-bottom: 72px;
+}
+
+.v-signal .opening .label {
+	margin-bottom: 22px;
+}
+
+.v-signal .wins {
+	display: grid;
+	gap: 64px var(--gutter);
+	padding-top: 40px;
+	border-top: 1px solid var(--rule);
+}
+
+.v-signal .wins__title {
+	margin-left: -0.05em;
+	font-size: var(--size-display);
+	font-stretch: 125%;
+	font-weight: 850;
+	line-height: 0.86;
+	letter-spacing: -0.045em;
+	color: var(--ink);
+}
+
+.v-signal .wins__event {
+	margin: 22px 0 6px;
+	font-size: var(--size-mid);
+	font-stretch: 100%;
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.015em;
+}
+
+.v-signal .wins .mono {
+	font-size: var(--size-small);
+	color: var(--accent);
+}
+
+/* Sections */
+.v-signal .about__aside {
+	font-size: var(--size-small);
+	color: var(--soft);
+	max-width: 36ch;
+}
+
+/* Today: notes as the page's inverted blocks */
+.v-signal .note {
+	padding: 24px 24px 28px;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.v-signal .note .mono {
+	margin-bottom: 14px;
+	color: #3b3934;
+}
+
+.v-signal .note__body {
+	font-size: var(--size-mid);
+	font-stretch: 110%;
+	font-weight: 640;
+	line-height: 1.18;
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+
+.v-signal .note__body + .note__body {
+	margin-top: 0.6em;
+}
+
+.v-signal .note__small {
+	font-family: var(--mono);
+	font-size: var(--size-small);
+	line-height: var(--leading-small);
+}
+
+.v-signal .note__small + .note__small {
+	margin-top: 0.5em;
+}
+
+.v-signal .note--latest {
+	padding: 30px 28px 40px;
+	min-height: 12rem;
+}
+
+.v-signal .today__earlier {
+	display: grid;
+	gap: var(--gutter);
+	align-items: start;
+}
+
+.v-signal .more {
+	justify-self: start;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: var(--mono);
+	font-size: var(--size-label);
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 0.3em;
+	cursor: pointer;
+}
+
+/* Coaching: the set piece; the team as a spread */
+.v-signal .coaching {
+	row-gap: 96px;
+}
+
+.v-signal .team {
+	display: grid;
+	gap: 40px var(--gutter);
+	padding-top: 36px;
+	border-top: 1px solid var(--rule);
+}
+
+.v-signal .team__name {
+	font-size: var(--size-display);
+	font-stretch: 125%;
+	font-weight: 850;
+	line-height: 0.86;
+	letter-spacing: -0.045em;
+	margin-left: -0.05em;
+}
+
+.v-signal .team__role {
+	margin-top: 18px;
+	font-size: var(--size-small);
+	color: var(--accent);
+}
+
+.v-signal .team__line {
+	font-size: var(--size-mid);
+	font-weight: 560;
+	line-height: 1.2;
+	letter-spacing: -0.012em;
+	text-wrap: pretty;
+}
+
+.v-signal .team__record {
+	padding: 22px 24px 26px;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.v-signal .team__record .mono {
+	margin-bottom: 10px;
+	color: #3b3934;
+}
+
+.v-signal .team__record p {
+	font-family: var(--mono);
+	font-size: var(--size-small);
+	line-height: var(--leading-small);
+}
+
+.v-signal .team__link {
+	font-size: var(--size-mid);
+	font-weight: 640;
+}
+
+/* Research */
+.v-signal .paper {
+	display: grid;
+	grid-template-columns: 100%;
+	gap: 48px var(--gutter);
+}
+
+.v-signal .paper > * {
+	min-width: 0;
+}
+
+.v-signal .paper__title {
+	font-size: var(--size-mid);
+	font-stretch: 105%;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+.v-signal .paper__status {
+	margin-top: -28px;
+}
+
+.v-signal .paper__abstract,
+.v-signal .prayer__body,
+.v-signal .band__line,
+.v-signal .now__body {
+	font-size: var(--size-reading);
+	font-stretch: 100%;
+	font-weight: 420;
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+.v-signal .paper__epigraph {
+	padding: 24px 24px 28px;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.v-signal .paper__epigraph blockquote {
+	font-size: var(--size-mid);
+	font-weight: 640;
+	line-height: 1.15;
+	letter-spacing: -0.015em;
+	text-wrap: balance;
+}
+
+.v-signal .paper__epigraph figcaption {
+	margin-top: 16px;
+	color: #3b3934;
+}
+
+.v-signal .paper__ladders {
+	display: grid;
+	gap: 36px var(--gutter);
+}
+
+.v-signal .paper__ladders li > span {
+	display: block;
+}
+
+.v-signal .paper__when {
+	font-size: var(--size-mid);
+	font-stretch: 125%;
+	font-weight: 800;
+	line-height: 1;
+	color: var(--accent);
+}
+
+.v-signal .paper__who {
+	margin: 12px 0 4px;
+	font-size: var(--size-reading);
+	font-weight: 640;
+}
+
+.v-signal .paper__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 2.25rem;
+	font-size: var(--size-mid);
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.v-signal .prayer {
+	padding-top: 24px;
+	border-top: 1px solid var(--rule);
+}
+
+.v-signal .prayer__title {
+	font-size: var(--size-reading);
+	font-weight: 700;
+	margin-bottom: 6px;
+}
+
+.v-signal .prayer .mono {
+	margin-bottom: 12px;
+}
+
+/* Work: full-width bands, the name huge on the black strip above each picture */
+.v-signal .bands {
+	display: grid;
+	gap: 110px;
+	margin-inline: calc(-1 * var(--margin));
+}
+
+.v-signal .band__strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 6px var(--gutter);
+	padding: 0 var(--margin) 18px;
+}
+
+.v-signal .band__name {
+	min-width: 0;
+	font-size: var(--size-display);
+	font-stretch: 125%;
+	font-weight: 850;
+	line-height: 0.86;
+	letter-spacing: -0.045em;
+	margin-left: -0.05em;
+	overflow-wrap: anywhere;
+}
+
+.v-signal .band__kind {
+	color: var(--accent);
+}
+
+.v-signal .band__shot {
+	overflow: hidden;
+	background: #1d1d1b;
+}
+
+.v-signal .band__shot img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1200 / 600;
+	object-fit: cover;
+	object-position: top center;
+}
+
+.v-signal .band__foot {
+	display: grid;
+	gap: 14px var(--gutter);
+	padding: 22px var(--margin) 0;
+}
+
+.v-signal .band__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.v-signal .band__meta .out {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	overflow-wrap: anywhere;
+}
+
+/* Live from GitHub */
+.v-signal .hub {
+	display: grid;
+	grid-template-columns: 100%;
+	gap: 64px var(--gutter);
+}
+
+.v-signal .hub > * {
+	min-width: 0;
+}
+
+.v-signal .hub__head {
+	margin-bottom: 18px;
+}
+
+.v-signal .hub__commit {
+	padding: 14px 0;
+	border-top: 1px solid var(--rule);
+	font-family: var(--mono);
+	font-size: var(--size-small);
+	line-height: var(--leading-small);
+}
+
+.v-signal .hub__commit span {
+	display: block;
+	margin-top: 4px;
+	color: var(--soft);
+	font-size: var(--size-label);
+}
+
+.v-signal .hub__repos {
+	display: grid;
+	gap: 44px var(--gutter);
+}
+
+.v-signal .hub__repos p > * {
+	display: block;
+}
+
+.v-signal .hub__repo {
+	width: fit-content;
+	font-size: var(--size-mid);
+	font-stretch: 118%;
+	font-weight: 780;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+
+.v-signal .hub__desc {
+	margin: 10px 0 6px;
+	font-size: var(--size-reading);
+	font-weight: 420;
+	line-height: 1.4;
+}
+
+/* Record */
+.v-signal .record {
+	display: grid;
+	grid-template-columns: 100%;
+	gap: 48px var(--gutter);
+}
+
+.v-signal .record > * {
+	min-width: 0;
+}
+
+.v-signal .record__awards {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--gutter);
+	align-items: start;
+}
+
+.v-signal .record__awards a {
+	display: block;
+	color: var(--ink);
+}
+
+.v-signal .record__awards img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-bottom: 14px;
+	transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.v-signal .record__awards a:hover img {
+	transform: translateY(-6px);
+}
+
+.v-signal .record__awards span {
+	display: block;
+}
+
+.v-signal .record__site {
+	font-weight: 700;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.2em;
+}
+
+/* Now */
+.v-signal .now {
+	display: grid;
+	gap: 64px var(--gutter);
+}
+
+.v-signal .now__title {
+	margin-bottom: 16px;
+	font-size: var(--size-mid);
+	font-stretch: 118%;
+	font-weight: 780;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.v-signal .now__shelves {
+	margin-top: 22px;
+}
+
+.v-signal .now__shelves li {
+	padding: 8px 0;
+	border-top: 1px solid var(--rule);
+	font-family: var(--mono);
+	font-size: var(--size-small);
+	color: var(--accent);
+}
+
+/* Off the record */
+.v-signal .off {
+	display: grid;
+	gap: 56px var(--gutter);
+}
+
+.v-signal .off h3 {
+	margin-bottom: 14px;
+}
+
+.v-signal .off__big p {
+	font-size: var(--size-mid);
+	font-weight: 600;
+	line-height: 1.16;
+	letter-spacing: -0.012em;
+}
+
+.v-signal .off__big p + p {
+	margin-top: 0.35em;
+}
+
+.v-signal .off__small {
+	font-size: var(--size-reading);
+	line-height: 1.4;
+	font-stretch: 100%;
+}
+
+.v-signal .off__small + .off__small {
+	margin-top: 0.5em;
+}
+
+/* Contact */
+.v-signal .reach {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 28px var(--gutter);
+}
+
+.v-signal .reach .mono {
+	display: block;
+}
+
+.v-signal .reach .out,
+.v-signal .reach__value {
+	display: inline-block;
+	padding: 6px 0 8px;
+	font-size: var(--size-reading);
+	font-weight: 640;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+/* The ending: what is next, the two names as large as the wins */
+.v-signal .closing {
+	row-gap: 80px;
+	padding-bottom: 100px;
+}
+
+.v-signal .next {
+	display: grid;
+	gap: 48px var(--gutter);
+	padding-top: 36px;
+	border-top: 1px solid var(--accent);
+}
+
+.v-signal .next__where {
+	font-size: var(--size-display);
+	font-stretch: 125%;
+	font-weight: 850;
+	line-height: 0.86;
+	letter-spacing: -0.045em;
+	margin-left: -0.05em;
+	overflow-wrap: anywhere;
+}
+
+.v-signal .next .mono {
+	margin-top: 18px;
+	font-size: var(--size-small);
+	color: var(--accent);
+}
+
+.v-signal .colophon {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 2.5rem;
+	padding: 20px 0 7.5rem;
+	border-top: 1px solid var(--rule);
+	font-family: var(--mono);
+	font-size: var(--size-label);
+	line-height: var(--leading-label);
+	color: var(--soft);
+}
+
+.v-signal .colophon a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: -12px;
+}
+
+@media screen and (max-width: 52.99em) {
+	.v-signal .variation {
+		row-gap: 64px;
+		padding-bottom: 110px;
+	}
+	.v-signal .masthead__nav {
+		gap: 0 0.85rem;
+	}
+	/* on a phone a marked phrase may wrap, and keeps its punctuation with it */
+	.v-signal .term {
+		display: inline;
+		white-space: normal;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.05em);
+		text-underline-offset: 0.12em;
+	}
+	.v-signal .term::after {
+		display: none;
+	}
+	.v-signal .opening > .passage {
+		justify-content: flex-start;
+		padding-top: 24px;
+	}
+	.v-signal .bands {
+		gap: 80px;
+	}
+}
+
+@media screen and (min-width: 53em) {
+	.v-signal .masthead,
+	.v-signal .paper,
+	.v-signal .hub,
+	.v-signal .record,
+	.v-signal .team,
+	.v-signal .now,
+	.v-signal .off,
+	.v-signal .next {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+	.v-signal :is(.paper, .hub, .record, .team, .now, .off, .next) > * {
+		grid-column: 1 / -1;
+	}
+
+	.v-signal .masthead__name {
+		grid-column: 1 / 4;
+	}
+	.v-signal .masthead__line {
+		grid-column: 4 / 8;
+	}
+	.v-signal .masthead__nav {
+		grid-column: 8 / 13;
+		flex-wrap: nowrap;
+		justify-content: flex-end;
+		margin-top: -12px;
+		white-space: nowrap;
+	}
+
+	.v-signal .wins {
+		grid-template-columns: 1fr 1fr;
+	}
+	.v-signal .wins__title {
+		font-size: min(7.6vw, 10rem);
+	}
+
+	.v-signal .variation > .passage {
+		grid-column: 1 / 12;
+	}
+	.v-signal .variation > .passage.is-lead {
+		grid-column: 1 / 13;
+	}
+	.v-signal .variation > .passage.is-right {
+		grid-column: 4 / 13;
+	}
+	.v-signal .about__aside {
+		grid-column: 9 / 13;
+	}
+
+	.v-signal .variation > .today__latest {
+		grid-column: 1 / 13;
+	}
+	.v-signal .today__earlier {
+		grid-column: 4 / 13;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.v-signal .team__head {
+		grid-column: 1 / 8;
+	}
+	.v-signal .team__name {
+		font-size: min(8.4vw, 11rem);
+	}
+	.v-signal .team__line {
+		grid-column: 8 / 13;
+		align-self: end;
+	}
+	.v-signal .team__record {
+		grid-column: 1 / 7;
+	}
+	.v-signal .team__link {
+		grid-column: 8 / 13;
+		align-self: end;
+	}
+
+	.v-signal .paper__title {
+		grid-column: 1 / 11;
+	}
+	.v-signal .paper__abstract {
+		grid-column: 1 / 7;
+	}
+	.v-signal .paper__epigraph {
+		grid-column: 8 / 13;
+		align-self: start;
+	}
+	.v-signal .paper__ladders {
+		grid-template-columns: repeat(3, 1fr);
+	}
+	.v-signal .paper__keywords {
+		grid-column: 1 / 7;
+	}
+	.v-signal .paper__links {
+		grid-column: 1 / 9;
+	}
+	.v-signal .prayer {
+		grid-column: 8 / 13;
+	}
+
+	.v-signal .bands {
+		gap: 150px;
+	}
+	.v-signal .band__foot {
+		grid-template-columns: 7fr 5fr;
+		column-gap: 64px;
+	}
+	.v-signal .band__meta {
+		align-items: flex-end;
+		text-align: right;
+	}
+
+	.v-signal .hub__repos {
+		grid-template-columns: 1fr 1fr;
+		row-gap: 56px;
+	}
+	.v-signal .hub--live .hub__commits {
+		grid-column: 1 / 7;
+	}
+	.v-signal .hub--live .hub__repos {
+		grid-column: 8 / 13;
+		grid-template-columns: 100%;
+	}
+
+	.v-signal .record .passage,
+	.v-signal .record__stats {
+		grid-column: 1 / 8;
+	}
+	.v-signal .record__awards {
+		grid-column: 9 / 13;
+		grid-row: 1 / span 2;
+	}
+
+	.v-signal .now > article:first-child {
+		grid-column: 1 / 7;
+	}
+	.v-signal .now > article:last-child {
+		grid-column: 8 / 13;
+	}
+
+	.v-signal .off > div:nth-child(1) {
+		grid-column: 1 / 7;
+	}
+	.v-signal .off > div:nth-child(2) {
+		grid-column: 7 / 13;
+	}
+	.v-signal .off > div:nth-child(3) {
+		grid-column: 1 / 7;
+	}
+	.v-signal .off > div:nth-child(4) {
+		grid-column: 7 / 13;
+	}
+
+	.v-signal .next__where {
+		font-size: min(9vw, 12rem);
+	}
+	.v-signal .next > article:last-child {
+		grid-column: 6 / 13;
+	}
+	.v-signal .closing {
+		min-height: 100svh;
+		align-content: space-between;
+	}
+}
+
+/* 06 Signal (css/variations/signal.css from the base, scoped): a note at its trigger tunes in out of static, in the
+   page's colours inverted, dark on a block of the page's light, and the paragraph clears its lines under it */
+.v-signal [data-variation='signal'] .card {
+	width: max-content;
+}
+
+.v-signal .signal-patch {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 9;
+	width: calc(var(--clear-r) - var(--clear-l));
+	height: calc(var(--clear-b) - var(--clear-t));
+	translate: var(--clear-l) var(--clear-t);
+	opacity: var(--clear, 0);
+	background: var(--color-strong);
+	pointer-events: none;
+}
+
+.v-signal .signal-text {
+	position: absolute;
+	pointer-events: none;
+}
+
+.v-signal [data-variation='signal'] .statement.has-note {
+	--clear-alpha: calc(1 - var(--clear));
+	--band-x: linear-gradient(
+		to right,
+		#000 calc(var(--clear-l) - 30px),
+		rgb(0 0 0 / var(--clear-alpha)) var(--clear-l),
+		rgb(0 0 0 / var(--clear-alpha)) var(--clear-r),
+		#000 calc(var(--clear-r) + 30px)
+	);
+	--band-y: linear-gradient(
+		to bottom,
+		#000 var(--clear-t),
+		rgb(0 0 0 / var(--clear-alpha)) var(--clear-t),
+		rgb(0 0 0 / var(--clear-alpha)) var(--clear-b),
+		#000 var(--clear-b)
+	);
+	-webkit-mask-image: var(--band-x), var(--band-y);
+	mask-image: var(--band-x), var(--band-y);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.v-signal .record__awards img,
+	.v-signal .out,
+	.v-signal .masthead__nav a,
+	.v-signal .term::after {
+		transition: none;
+	}
+	.v-signal .record__awards a:hover img {
+		transform: none;
+	}
+}

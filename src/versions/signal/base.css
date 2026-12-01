@@ -1,0 +1,120 @@
+/* From Codrops InlineHoverReveals (github.com/codrops/InlineHoverReveals, MIT): the parts of css/base.css and css/variations/entry.css this draft uses, scoped to .v-signal. */
+
+/* One 12-column grid for every section, from 53em (css/base.css) */
+.v-signal .variation {
+	position: relative;
+	display: grid;
+	grid-template-columns: 100%;
+	column-gap: var(--gutter);
+	align-content: start;
+	row-gap: 120px;
+	padding: 15px 0 180px;
+	border-top: 1px solid var(--color-line);
+}
+
+.v-signal .variation > * {
+	min-width: 0;
+}
+
+.v-signal .variation__title {
+	margin: 0;
+	font-family: var(--sans);
+	font-size: var(--size-label);
+	font-weight: 550;
+	line-height: var(--leading-label);
+	color: var(--color-strong);
+}
+
+/* The type: a small label over each passage, statements set large and tight
+   so a few lines read as one piece. The hierarchy comes from size. */
+.v-signal .label {
+	margin: 0 0 15px;
+	font-family: var(--sans);
+	font-size: var(--size-label);
+	font-weight: 450;
+	line-height: var(--leading-label);
+	color: var(--color-text);
+}
+
+.v-signal .statement {
+	margin: 0;
+	font-family: var(--serif);
+	font-size: var(--size-statement);
+	font-weight: var(--weight-text);
+	line-height: var(--leading-statement);
+	letter-spacing: var(--tracking-statement);
+	color: var(--color-strong);
+}
+
+/* The label, the statement and its cards; the cards are placed against it (the base's .block) */
+.v-signal .passage {
+	position: relative;
+}
+
+/* A word in the statement that opens a card (a trigger) points to it with
+   aria-describedby. Here it is a button in the accent, with an underline that
+   comes up to full on hover, as the base's underlined trigger does. The line is
+   drawn, not a text decoration, since the look splits the trigger into words. */
+.v-signal .term {
+	position: relative;
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	letter-spacing: inherit;
+	color: var(--color-dim);
+	cursor: pointer;
+	/* a word and its card are one thing, so a term never breaks over two lines */
+	white-space: nowrap;
+}
+
+.v-signal .term::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0.1em;
+	height: max(1px, 0.05em);
+	background: currentColor;
+	opacity: 0.4;
+	transition: opacity 0.3s;
+}
+
+.v-signal .term:hover::after,
+.v-signal .term.is-open::after {
+	opacity: 1;
+}
+
+.v-signal .term:focus-visible {
+	outline: 2px solid var(--color-dim);
+	outline-offset: 4px;
+}
+
+.v-signal .card {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	width: max-content;
+	max-width: min(300px, 100vw - 2 * var(--margin));
+	/* a card takes the pointer only while it is open (the script sets it) */
+	pointer-events: none;
+	visibility: hidden;
+	opacity: 0;
+}
+
+.v-signal .card__label,
+.v-signal .card__text {
+	display: block;
+}
+
+@media screen and (min-width: 53em) {
+	.v-signal .variation {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+	.v-signal .variation > * {
+		grid-column: 1 / -1;
+	}
+}
